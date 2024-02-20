@@ -1,18 +1,8 @@
 import React, { useState } from 'react';
 
-import { Tiles, Row } from '@/shared/ui';
+import { Icons, Themes } from './constants';
 
 import * as styles from './ThemeSwitcher.styles';
-
-const Icons = {
-  row: Row,
-  tiles: Tiles,
-};
-
-const Themes = {
-  Row: 'row',
-  Tiles: 'tiles',
-};
 
 export const ThemeSwitcher = () => {
   const [theme, setTheme] = useState(Themes.Row);
@@ -29,4 +19,3 @@ export const ThemeSwitcher = () => {
     </styles.Container>
   );
 };
-// styles.ThemeSwitcherContainer => styles.Container
