@@ -1,19 +1,19 @@
 import React from 'react';
 import { Paths } from '@/utils';
-import { Catalog } from '@/components/icons/catalog.icon';
-import { Collection } from '@/components/icons/collection.icon';
-import { Palette } from '@/components/icons/palette.icon';
-import { User } from '@/components/icons/user.icon';
-import { Favorite } from '@/components/icons/favorite.icon';
+import { Catalog } from '@/components/icons/Catalog';
+import { Window } from '@/components/icons/Window';
+import { Palette } from '@/components/icons/Palette';
+import { Portrait } from '@/components/icons/Portrait';
+import { Hearth } from '@/components/icons/Hearth';
 import { NavItem } from '../NavItem';
 import { FooterWrapper } from './Footer.styles';
 
 const icons = [
   { label: 'Каталог', icon: <Catalog />, route: Paths.Catalog },
   { label: 'Палитры', icon: <Palette />, route: Paths.Palette },
-  { label: 'Избранное', icon: <Favorite />, route: Paths.Favorite },
-  { label: 'Моя коллекция', icon: <Collection />, route: Paths.Collection },
-  { label: 'Профиль', icon: <User />, route: Paths.User },
+  { label: 'Избранное', icon: <Hearth />, route: Paths.Favorite },
+  { label: 'Моя коллекция', icon: <Window />, route: Paths.Collection },
+  { label: 'Профиль', icon: <Portrait />, route: Paths.User },
 ];
 
 export const Footer = () => (
