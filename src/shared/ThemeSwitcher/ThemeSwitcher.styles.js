@@ -16,3 +16,8 @@ export const ThemeSwitcherIcon = styled.img`
   width: 24px;
   height: 24px;
 `;
+
+// export const Container = styled.div`
+//   display: flex;
+//   flex-direction: ${(props) => (props.isChecked ? 'row' : 'column')};
+// `;

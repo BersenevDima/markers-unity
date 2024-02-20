@@ -1,26 +1,31 @@
-import React, { useState, useRef } from 'react';
-import { Tiles } from '@/shared/ui/Icons/Tile/index';
-import { Row } from '@/shared/ui/Icons/Rows/index';
+import React, { useState } from 'react';
+
+import { Tiles, Row } from '@/shared/ui';
+
 import * as styles from './ThemeSwitcher.styles';
 
-export const ThemeSwitcher = () => {
-  const [isChecked, setIsChecked] = useState(false);
-  const checkboxRef = useRef(null);
+const Icons = {
+  row: Row,
+  tiles: Tiles,
+};
 
-  const handleCheckboxChange = (event) => {
-    setIsChecked(event.target.checked);
+const Themes = {
+  Row: 'row',
+  Tiles: 'tiles',
+};
+
+export const ThemeSwitcher = () => {
+  const [theme, setTheme] = useState(Themes.Row);
+  const Icon = Icons[theme];
+
+  const handleChange = () => {
+    setTheme(theme === Themes.Row ? Themes.Tiles : Themes.Row);
   };
 
   return (
     <styles.ThemeSwitcherContainer>
-      <styles.ThemeSwitcherCheckbox
-        ref={checkboxRef}
-        type="checkbox"
-        checked={isChecked}
-        onChange={handleCheckboxChange}
-      />
-      {isChecked && <Tiles />}
-      {!isChecked && <Row />}
+      <styles.ThemeSwitcherCheckbox type="checkbox" onChange={handleChange} />
+      <Icon />
     </styles.ThemeSwitcherContainer>
   );
 };
