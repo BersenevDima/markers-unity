@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const ThemeSwitcherContainer = styled.label`
+export const Container = styled.label`
   position: relative;
 
   display: inline-block;
@@ -8,11 +8,11 @@ export const ThemeSwitcherContainer = styled.label`
   cursor: pointer;
 `;
 
-export const ThemeSwitcherCheckbox = styled.input`
+export const Checkbox = styled.input`
   display: none;
 `;
 
-export const ThemeSwitcherIcon = styled.img`
+export const Icon = styled.img`
   width: 24px;
   height: 24px;
 `;
