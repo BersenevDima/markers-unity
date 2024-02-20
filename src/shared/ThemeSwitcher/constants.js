@@ -1,11 +1,6 @@
-import { Row, Tiles } from '@/shared/ui';
+import { Rows, Tiles } from '@/shared/ui';
 
 export const Icons = {
-  row: Row,
+  row: Rows,
   tiles: Tiles,
-};
-
-export const Themes = {
-  Row: 'row',
-  Tiles: 'tiles',
 };
