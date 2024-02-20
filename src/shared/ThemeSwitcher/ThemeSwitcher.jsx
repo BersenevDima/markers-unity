@@ -23,9 +23,10 @@ export const ThemeSwitcher = () => {
   };
 
   return (
-    <styles.ThemeSwitcherContainer>
-      <styles.ThemeSwitcherCheckbox type="checkbox" onChange={handleChange} />
+    <styles.Container>
+      <styles.Checkbox type="checkbox" onChange={handleChange} />
       <Icon />
-    </styles.ThemeSwitcherContainer>
+    </styles.Container>
   );
 };
+// styles.ThemeSwitcherContainer => styles.Container
