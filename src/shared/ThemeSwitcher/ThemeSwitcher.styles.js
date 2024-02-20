@@ -2,7 +2,9 @@ import styled from 'styled-components';
 
 export const ThemeSwitcherContainer = styled.label`
   position: relative;
+
   display: inline-block;
+
   cursor: pointer;
 `;
 

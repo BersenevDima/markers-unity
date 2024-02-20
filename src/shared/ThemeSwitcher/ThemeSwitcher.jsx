@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { ThemeSwitcherCheckbox, ThemeSwitcherContainer } from './ThemeSwitcher.styles';
-import { Tiles } from '../ui/Icons/Tile/index';
-import { Row } from '../ui/Icons/Rows/index';
+import { Tiles } from '@/shared/ui/Icons/Tile/index';
+import { Row } from '@/shared/ui/Icons/Rows/index';
+import * as styles from './ThemeSwitcher.styles';
 
 export const ThemeSwitcher = () => {
   const [isChecked, setIsChecked] = useState(false);
@@ -12,11 +12,15 @@ export const ThemeSwitcher = () => {
   };
 
   return (
-    <ThemeSwitcherContainer>
-      <ThemeSwitcherCheckbox ref={checkboxRef} type="checkbox" checked={isChecked} onChange={handleCheckboxChange} />
-      {/* <ThemeSwitcherIcon src={isChecked ? Tiles : Row} alt="ThemeSwitcher" /> */}
+    <styles.ThemeSwitcherContainer>
+      <styles.ThemeSwitcherCheckbox
+        ref={checkboxRef}
+        type="checkbox"
+        checked={isChecked}
+        onChange={handleCheckboxChange}
+      />
       {isChecked && <Tiles />}
       {!isChecked && <Row />}
-    </ThemeSwitcherContainer>
+    </styles.ThemeSwitcherContainer>
   );
 };
