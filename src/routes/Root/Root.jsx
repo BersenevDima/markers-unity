@@ -1,3 +1,5 @@
 import React from 'react';
 
-export const Root = () => <>Hello, world!</>;
+import { ThemeSwitcher } from '@/shared/ThemeSwitcher/ThemeSwitcher';
+
+export const Root = () => <ThemeSwitcher />;
