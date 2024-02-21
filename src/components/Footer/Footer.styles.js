@@ -1,4 +1,4 @@
-import { Colors } from '@/utils/styles';
+import { Colors } from '@/shared';
 import styled from 'styled-components';
 
 export const FooterWrapper = styled.footer`

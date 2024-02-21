@@ -3,3 +3,5 @@ export * from './Hearth';
 export * from './Palette';
 export * from './Portrait';
 export * from './Window';
+export * from './Rows';
+export * from './Tiles';
