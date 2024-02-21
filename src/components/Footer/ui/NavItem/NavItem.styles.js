@@ -14,5 +14,9 @@ export const NavItemWrapper = styled.div`
   font-size: 12px;
   font-weight: 500;
 
-  color: ${Colors.Dune};
+  color: ${(props) => (props.isActive ? `${Colors.FuscousGrey}` : `${Colors.Dune}`)};
+`;
+
+export const IconWrapper = styled.div`
+  color: ${(props) => (props.isActive ? `${Colors.FuscousGrey}` : `${Colors.Dune}`)};
 `;
