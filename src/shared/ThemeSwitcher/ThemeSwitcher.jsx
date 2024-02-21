@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
-
+import React from 'react';
 import { Themes } from '@/shared/constants';
+import { useTheme } from '@/app/contexts';
 
 import { Icons } from './constants';
 
 import * as styles from './ThemeSwitcher.styles';
 
 export const ThemeSwitcher = () => {
-  const [theme, setTheme] = useState(Themes.Row);
+  const { theme, setTheme } = useTheme();
+
   const Icon = Icons[theme];
 
   const handleChange = () => {
