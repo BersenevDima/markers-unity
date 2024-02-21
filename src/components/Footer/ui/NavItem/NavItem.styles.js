@@ -1,5 +1,5 @@
+import { Colors } from '@/shared';
 import styled from 'styled-components';
-import { Colors } from '@/utils/styles';
 
 export const NavItemWrapper = styled.div`
   display: flex;
@@ -13,5 +13,6 @@ export const NavItemWrapper = styled.div`
 
   font-size: 12px;
   font-weight: 500;
+
   color: ${Colors.Dune};
 `;

@@ -1,5 +1,5 @@
 import React from 'react';
 
-import { ThemeSwitcher } from '@/shared/ThemeSwitcher/ThemeSwitcher';
+import { Footer } from '@/components/Footer';
 
-export const Root = () => <ThemeSwitcher />;
+export const Root = () => <Footer />;
