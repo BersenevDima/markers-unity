@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 
-import { Icons, Themes } from './constants';
+import { Themes } from '@/shared/constants';
+
+import { Icons } from './constants';
 
 import * as styles from './ThemeSwitcher.styles';
 
