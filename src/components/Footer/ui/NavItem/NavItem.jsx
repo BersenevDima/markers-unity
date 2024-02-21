@@ -1,11 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/shared/ui/Link';
 import { NavItemWrapper } from './NavItem.styles';
 
-export const NavItem = ({ icon, label, to }) => (
-  <Link to={to} style={{ textDecoration: 'none' }}>
+export const NavItem = ({ icon: Icon, label, to }) => (
+  <Link to={to}>
     <NavItemWrapper>
-      {icon}
+      <Icon />
       <span>{label}</span>
     </NavItemWrapper>
   </Link>

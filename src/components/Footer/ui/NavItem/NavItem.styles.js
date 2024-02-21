@@ -1,12 +1,10 @@
 import styled from 'styled-components';
-
-const textColor = '#33333380';
+import { Colors } from '@/utils/styles';
 
 export const NavItemWrapper = styled.div`
+  display: flex;
   flex-direction: column;
   align-items: center;
-
-  display: flex;
 
   padding-top: 7px;
   padding-bottom: 16px;
@@ -15,5 +13,5 @@ export const NavItemWrapper = styled.div`
 
   font-size: 12px;
   font-weight: 500;
-  color: ${textColor};
+  color: ${Colors.Dune};
 `;
