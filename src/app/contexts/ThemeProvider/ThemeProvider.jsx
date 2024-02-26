@@ -1,28 +1,11 @@
-import React, {
-  /* eslint-disable-next-line object-curly-newline */
-  createContext,
-  useContext,
-  useMemo,
-  useState,
-} from 'react';
+import React, { useMemo, useState } from 'react';
 
-import { Themes as ThemeTypes } from '@/shared/constants';
 import { ThemeProvider as StyledThemeProvider } from 'styled-components';
+import { ThemeContext } from './context';
+import { Themes } from './constants';
 
-const ThemeContext = createContext();
-
-export const useTheme = () => useContext(ThemeContext);
-
-const Themes = {
-  [ThemeTypes.Row]: {
-    flexdirection: 'row',
-  },
-  [ThemeTypes.Tiles]: {
-    flexdirection: 'column',
-  },
-};
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(ThemeTypes.Row);
+  const [theme, setTheme] = useState(Themes.ThemeTypes.Row);
 
   const value = useMemo(() => ({
     theme,
