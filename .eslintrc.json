@@ -26,8 +26,8 @@
     "react/function-component-definition": "off",
     "import/prefer-default-export": "off",
     "linebreak-style": 0,
-    "object-curly-newline": "off",
-    "react/prop-types": 0
+    "react/prop-types": 0,
+    "object-curly-newline": "off"
   },
   "settings": {
     "import/resolver": {

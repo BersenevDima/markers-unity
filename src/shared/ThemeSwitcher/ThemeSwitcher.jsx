@@ -1,6 +1,6 @@
 import React from 'react';
 import { Themes } from '@/shared/constants';
-import { useTheme } from '@/app/contexts/ThemeProvider/hooks/index';
+import { useTheme } from '@/app/contexts';
 
 import { Icons } from './constants';
 

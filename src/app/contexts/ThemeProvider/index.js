@@ -1,1 +1,2 @@
-export { useTheme, ThemeProvider } from './ThemeProvider';
+export { ThemeProvider } from './ThemeProvider';
+export * from './hooks';
