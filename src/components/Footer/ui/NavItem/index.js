@@ -1,1 +1,1 @@
-export * from './NavItem';
+export { NavItem } from './NavItem';
