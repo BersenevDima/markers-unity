@@ -1,15 +1,8 @@
 import React from 'react';
-import { Outlet, createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter } from 'react-router-dom';
 import * as pages from './routes';
-import { Footer } from './components/Footer';
 import { Paths } from './shared';
-
-const Layout = () => (
-  <>
-    <Outlet />
-    <Footer />
-  </>
-);
+import { Layout } from './components';
 
 export const router = createBrowserRouter([
   {

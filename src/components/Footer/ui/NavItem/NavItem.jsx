@@ -1,14 +1,18 @@
 import React from 'react';
-import { Link } from '@/shared/ui/Link';
-import { IconWrapper, NavItemWrapper } from './NavItem.styles';
+import * as shared from '@/shared';
+import { NavItemWrapper } from './NavItem.styles';
+import { Icons } from './constants';
 
-export const NavItem = ({ icon: Icon, label, to, isActive }) => (
-  <Link to={to}>
-    <NavItemWrapper isActive={isActive}>
-      <IconWrapper isActive={isActive}>
-        <Icon />
-      </IconWrapper>
-      <span>{label}</span>
-    </NavItemWrapper>
-  </Link>
-);
+export const NavItem = ({ label, to, isActive }) => {
+  const color = isActive ? shared.Colors.FuscousGrey : shared.Colors.Dune;
+
+  const Icon = Icons[to];
+  return (
+    <shared.Link to={to}>
+      <NavItemWrapper color={color}>
+        <Icon fill={color} />
+        <span>{label}</span>
+      </NavItemWrapper>
+    </shared.Link>
+  );
+};

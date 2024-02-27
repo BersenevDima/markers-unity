@@ -1,4 +1,3 @@
-import { Colors } from '@/shared';
 import styled from 'styled-components';
 
 export const NavItemWrapper = styled.div`
@@ -14,9 +13,9 @@ export const NavItemWrapper = styled.div`
   font-size: 12px;
   font-weight: 500;
 
-  color: ${(props) => (props.isActive ? `${Colors.FuscousGrey}` : `${Colors.Dune}`)};
+  color: ${({ color }) => color};
 `;
 
 export const IconWrapper = styled.div`
-  color: ${(props) => (props.isActive ? `${Colors.FuscousGrey}` : `${Colors.Dune}`)};
+  color: ${({ color }) => color};
 `;

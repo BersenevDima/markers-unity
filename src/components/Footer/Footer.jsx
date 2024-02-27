@@ -4,12 +4,12 @@ import { FooterWrapper } from './Footer.styles';
 import * as ui from './ui';
 
 export const Footer = () => {
-  const loc = useLocation();
+  const location = useLocation();
 
   return (
     <FooterWrapper>
-      {ui.NAVIGATION.map(({ icon, i, route }) => (
-        <ui.NavItem key={i} icon={icon} label={i} to={route} isActive={loc.pathname === route} />
+      {ui.NAVIGATION.map(({ label, route }) => (
+        <ui.NavItem key={route} label={label} to={route} isActive={location.pathname === route} />
       ))}
     </FooterWrapper>
   );
