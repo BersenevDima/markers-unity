@@ -1,16 +1,11 @@
 import React from 'react';
-import { useLocation } from 'react-router';
 import { FooterWrapper } from './Footer.styles';
 import * as ui from './ui';
 
-export const Footer = () => {
-  const location = useLocation();
-
-  return (
-    <FooterWrapper>
-      {ui.NAVIGATION.map(({ label, route }) => (
-        <ui.NavItem key={route} label={label} to={route} isActive={location.pathname === route} />
-      ))}
-    </FooterWrapper>
-  );
-};
+export const Footer = () => (
+  <FooterWrapper>
+    {ui.NAVIGATION.map(({ label, route }) => (
+      <ui.NavItem key={route} label={label} route={route} />
+    ))}
+  </FooterWrapper>
+);

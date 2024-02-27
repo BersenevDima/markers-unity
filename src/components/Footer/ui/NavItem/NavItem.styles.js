@@ -15,7 +15,3 @@ export const NavItemWrapper = styled.div`
 
   color: ${({ color }) => color};
 `;
-
-export const IconWrapper = styled.div`
-  color: ${({ color }) => color};
-`;

@@ -1,14 +1,18 @@
 import React from 'react';
 import * as shared from '@/shared';
+import { useLocation } from 'react-router';
 import { NavItemWrapper } from './NavItem.styles';
 import { Icons } from './constants';
 
-export const NavItem = ({ label, to, isActive }) => {
-  const color = isActive ? shared.Colors.FuscousGrey : shared.Colors.Dune;
+export const NavItem = ({ label, route }) => {
+  const { pathname } = useLocation();
 
-  const Icon = Icons[to];
+  const color = pathname === route ? shared.Colors.FuscousGrey : shared.Colors.Dune;
+
+  const Icon = Icons[route];
+
   return (
-    <shared.Link to={to}>
+    <shared.Link to={route}>
       <NavItemWrapper color={color}>
         <Icon fill={color} />
         <span>{label}</span>
