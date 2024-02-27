@@ -2,9 +2,21 @@ import { Themes as ThemeTypes } from '@/shared/constants';
 
 export const Themes = {
   [ThemeTypes.Row]: {
-    flexdirection: 'row',
+    card: {
+      flexDirection: 'row',
+      minWidth: '100%',
+    },
+    cards: {
+      flexDirection: 'column',
+    },
   },
   [ThemeTypes.Tiles]: {
-    flexdirection: 'column',
+    card: {
+      flexDirection: 'column',
+      minWidth: '172px',
+    },
+    cards: {
+      flexDirection: 'row',
+    },
   },
 };
