@@ -5,3 +5,4 @@ export * from './Portrait';
 export * from './Window';
 export * from './Rows';
 export * from './Tiles';
+export * from './Loupe';
