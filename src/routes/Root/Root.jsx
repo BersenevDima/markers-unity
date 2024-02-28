@@ -1,5 +1,6 @@
 import React from 'react';
 
-import { ThemeSwitcher } from '@/shared/ThemeSwitcher/ThemeSwitcher';
+import { Navigate } from 'react-router';
+import { Paths } from '@/shared';
 
-export const Root = () => <ThemeSwitcher />;
+export const Root = () => <Navigate to={Paths.Catalog} />;
