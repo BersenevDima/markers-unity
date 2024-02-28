@@ -1,7 +1,7 @@
 import React from 'react';
 import * as shared from '@/shared';
 import { useLocation } from 'react-router';
-import { NavItemWrapper } from './NavItem.styles';
+import { Wrapper } from './NavItem.styles';
 import { Icons } from './constants';
 
 export const NavItem = ({ label, route }) => {
@@ -13,10 +13,10 @@ export const NavItem = ({ label, route }) => {
 
   return (
     <shared.Link to={route}>
-      <NavItemWrapper color={color}>
+      <Wrapper color={color}>
         <Icon fill={color} />
         <span>{label}</span>
-      </NavItemWrapper>
+      </Wrapper>
     </shared.Link>
   );
 };

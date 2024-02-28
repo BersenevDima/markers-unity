@@ -29,7 +29,7 @@ export const router = createBrowserRouter([
         element: <pages.Window />,
       },
       {
-        path: Paths.Portait,
+        path: Paths.Portrait,
         element: <pages.Portrait />,
       },
     ],
