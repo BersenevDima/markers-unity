@@ -30,14 +30,14 @@ const TextBlock = styled.div`
   display: flex;
   flex-direction: column;
 `;
-const Title = styled.strong`
+const Abbreviation = styled.strong`
   line-height: 20px;
   font-weight: 500px;
   font-size: 17px;
 `;
 
-const Description = styled.span`
+const Title = styled.span`
   opacity: 50%;
 `;
 
-export { Card, Preview, InfoBlock, TextBlock, Title, Description };
+export { Card, Preview, InfoBlock, TextBlock, Title, Abbreviation };
