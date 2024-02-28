@@ -1,7 +1,6 @@
-import { Colors } from '@/shared';
 import styled from 'styled-components';
 
-export const NavItemWrapper = styled.div`
+export const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,5 +13,5 @@ export const NavItemWrapper = styled.div`
   font-size: 12px;
   font-weight: 500;
 
-  color: ${Colors.Dune};
+  color: ${({ color }) => color};
 `;
