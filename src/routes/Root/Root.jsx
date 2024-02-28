@@ -1,3 +1,6 @@
 import React from 'react';
 
-export const Root = () => <div />;
+import { Navigate } from 'react-router';
+import { Paths } from '@/shared';
+
+export const Root = () => <Navigate to={Paths.Catalog} />;

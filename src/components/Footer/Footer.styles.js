@@ -1,7 +1,7 @@
 import { Colors } from '@/shared';
 import styled from 'styled-components';
 
-export const FooterWrapper = styled.footer`
+export const Wrapper = styled.footer`
   position: fixed;
   bottom: 0;
   left: 0;
