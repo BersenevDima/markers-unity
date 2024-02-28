@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { Colors } from '@/shared/styles';
 
-export const SearchContainer = styled.div`
+export const Container = styled.div`
   display: flex;
   align-items: center;
 
