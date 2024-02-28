@@ -7,11 +7,10 @@ const pathToCard = ['card'];
 const Card = styled.div`
   display: flex;
   flex-direction: ${({ theme }) => _get(theme, [...pathToCard, 'flexDirection'])};
-  min-width: ${({ theme }) => _get(theme, [...pathToCard, 'minWidth'])};
-  font-family: 'Inter';
   gap: 4px 16px;
   align-items: center;
-  justify-content: center;
+  min-width: ${({ theme }) => _get(theme, [...pathToCard, 'minWidth'])};
+  font-family: 'Inter';
 `;
 
 const Preview = styled.img`
@@ -21,10 +20,10 @@ const Preview = styled.img`
 `;
 
 const InfoBlock = styled.div`
-  width: 172px;
-  height: 38px;
   display: flex;
   justify-content: space-between;
+  width: 172px;
+  height: 38px;
 `;
 
 const TextBlock = styled.div`
@@ -32,13 +31,12 @@ const TextBlock = styled.div`
   flex-direction: column;
 `;
 const Title = styled.strong`
-  font-size: 17px;
   line-height: 20px;
   font-weight: 500px;
+  font-size: 17px;
 `;
 
 const Description = styled.span`
-  color: #333333;
   opacity: 50%;
 `;
 
