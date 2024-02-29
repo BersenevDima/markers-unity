@@ -4,7 +4,7 @@ export const Paths = {
   Palette: '/palette',
   Hearth: '/hearth',
   Window: '/window',
-  Portait: '/portrait',
+  Portrait: '/portrait',
 };
 
 export const Themes = {

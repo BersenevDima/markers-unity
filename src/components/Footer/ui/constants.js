@@ -5,5 +5,5 @@ export const NAVIGATION = [
   { label: 'Палитры', route: shared.Paths.Palette },
   { label: 'Избранное', route: shared.Paths.Hearth },
   { label: 'Моя коллекция', route: shared.Paths.Window },
-  { label: 'Профиль ', route: shared.Paths.Portait },
+  { label: 'Профиль ', route: shared.Paths.Portrait },
 ];
