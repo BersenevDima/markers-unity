@@ -11,3 +11,6 @@ export const Themes = {
   Row: 'row',
   Tiles: 'tiles',
 };
+
+// Пока так
+export const HTTP_PREFIX = `http://localhost:${process.env.PORT}`;

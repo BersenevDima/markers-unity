@@ -38,6 +38,6 @@
         ]
       }
     },
-    "import/core-modules": ["vite", "@vitejs/plugin-react"]
+    "import/core-modules": ["vite", "@vitejs/plugin-react", "vite-plugin-mock-dev-server"]
   }
 }
