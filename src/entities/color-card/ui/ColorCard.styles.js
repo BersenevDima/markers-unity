@@ -3,13 +3,15 @@ import _get from 'lodash/get';
 import styled from 'styled-components';
 
 const pathToCard = ['card'];
+const CARD_FLEX_DIRECTION = ({ theme }) => _get(theme, [...pathToCard, 'flexDirection']);
+const CARD_MIN_WIDTH = ({ theme }) => _get(theme, [...pathToCard, 'minWidth']);
 
-const Card = styled.div`
+const Wrapper = styled.div`
   display: flex;
-  flex-direction: ${({ theme }) => _get(theme, [...pathToCard, 'flexDirection'])};
+  flex-direction: ${CARD_FLEX_DIRECTION};
   gap: 4px 16px;
   align-items: center;
-  min-width: ${({ theme }) => _get(theme, [...pathToCard, 'minWidth'])};
+  min-width: ${CARD_MIN_WIDTH};
   font-family: 'Inter';
 `;
 
@@ -40,4 +42,9 @@ const Title = styled.span`
   opacity: 50%;
 `;
 
-export { Card, Preview, InfoBlock, TextBlock, Title, Abbreviation };
+export { Wrapper };
+export { Preview };
+export { InfoBlock };
+export { TextBlock };
+export { Abbreviation };
+export { Title };

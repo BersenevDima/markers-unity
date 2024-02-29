@@ -1,16 +1,16 @@
 import React from 'react';
-import { Arrow } from '@/shared/ui/Icons/Arrow';
-import { Card, Abbreviation, Preview, InfoBlock, TextBlock, Title } from './ColorCard.styles';
+import { Arrow } from '@/shared';
+import * as styles from './ColorCard.styles';
 
 export const ColorCard = ({ src, abbreviation, title }) => (
-  <Card>
-    <Preview src={src} alt="Color card preview" />
-    <InfoBlock>
-      <TextBlock>
-        <Abbreviation>{abbreviation}</Abbreviation>
-        <Title>{title}</Title>
-      </TextBlock>
+  <styles.Card>
+    <styles.Preview src={src} alt="Color card preview" />
+    <styles.InfoBlock>
+      <styles.TextBlock>
+        <styles.Abbreviation>{abbreviation}</styles.Abbreviation>
+        <styles.Title>{title}</styles.Title>
+      </styles.TextBlock>
       <Arrow />
-    </InfoBlock>
-  </Card>
+    </styles.InfoBlock>
+  </styles.Card>
 );
