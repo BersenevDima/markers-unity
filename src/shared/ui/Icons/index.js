@@ -6,3 +6,4 @@ export * from './Window';
 export * from './Rows';
 export * from './Tiles';
 export * from './Arrow';
+export * from './Loupe';
