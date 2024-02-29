@@ -2,9 +2,9 @@ export const Paths = {
   Root: '/',
   Catalog: '/catalog',
   Palette: '/palette',
-  Hearth: '/hearth',
-  Window: '/window',
-  Portait: '/portrait',
+  Favorite: '/favorite',
+  Collection: '/collection',
+  Profile: '/profile',
 };
 
 export const Themes = {
