@@ -6,7 +6,7 @@ const pathToCard = ['card'];
 const getCardFlexDirection = ({ theme }) => _get(theme, [...pathToCard, 'flexDirection']);
 const getCardMinWidth = ({ theme }) => _get(theme, [...pathToCard, 'minWidth']);
 
-const Wrapper = styled.div`
+export const Wrapper = styled.div`
   display: flex;
   flex-direction: ${getCardFlexDirection};
   gap: 4px 16px;
@@ -15,36 +15,29 @@ const Wrapper = styled.div`
   font-family: 'Inter';
 `;
 
-const Preview = styled.img`
+export const Preview = styled.img`
   width: 172px;
   height: 76px;
   radius: 8px;
 `;
 
-const InfoBlock = styled.div`
+export const InfoBlock = styled.div`
   display: flex;
   justify-content: space-between;
   width: 172px;
   height: 38px;
 `;
 
-const TextBlock = styled.div`
+export const TextBlock = styled.div`
   display: flex;
   flex-direction: column;
 `;
-const Abbreviation = styled.strong`
+export const Abbreviation = styled.strong`
   line-height: 20px;
   font-weight: 500px;
   font-size: 17px;
 `;
 
-const Title = styled.span`
+export const Title = styled.span`
   opacity: 50%;
 `;
-
-export { Wrapper };
-export { Preview };
-export { InfoBlock };
-export { TextBlock };
-export { Abbreviation };
-export { Title };
