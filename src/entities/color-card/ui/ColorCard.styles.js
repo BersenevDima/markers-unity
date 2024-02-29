@@ -3,15 +3,15 @@ import _get from 'lodash/get';
 import styled from 'styled-components';
 
 const pathToCard = ['card'];
-const CARD_FLEX_DIRECTION = ({ theme }) => _get(theme, [...pathToCard, 'flexDirection']);
-const CARD_MIN_WIDTH = ({ theme }) => _get(theme, [...pathToCard, 'minWidth']);
+const getCardFlexDirection = ({ theme }) => _get(theme, [...pathToCard, 'flexDirection']);
+const getCardMinWidth = ({ theme }) => _get(theme, [...pathToCard, 'minWidth']);
 
 const Wrapper = styled.div`
   display: flex;
-  flex-direction: ${CARD_FLEX_DIRECTION};
+  flex-direction: ${getCardFlexDirection};
   gap: 4px 16px;
   align-items: center;
-  min-width: ${CARD_MIN_WIDTH};
+  min-width: ${getCardMinWidth};
   font-family: 'Inter';
 `;
 

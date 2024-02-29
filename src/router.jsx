@@ -21,16 +21,16 @@ export const router = createBrowserRouter([
         element: <pages.Palette />,
       },
       {
-        path: Paths.Hearth,
-        element: <pages.Hearth />,
+        path: Paths.Favorite,
+        element: <pages.Favorite />,
       },
       {
-        path: Paths.Window,
-        element: <pages.Window />,
+        path: Paths.Collection,
+        element: <pages.Collection />,
       },
       {
-        path: Paths.Portrait,
-        element: <pages.Portrait />,
+        path: Paths.Profile,
+        element: <pages.Profile />,
       },
     ],
   },
