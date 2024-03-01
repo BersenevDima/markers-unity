@@ -4,11 +4,11 @@ import { useColorCards } from '@/shared/contexts';
 import { Wrapper } from './ColorCards.styled';
 
 export const ColorCards = () => {
-  const { cards } = useColorCards();
+  const { initionalState } = useColorCards();
 
   return (
     <Wrapper>
-      {cards.map(({ id, abbreviation, title, cover: { filePath } }) => (
+      {initionalState.map(({ id, abbreviation, title, cover: { filePath } }) => (
         <ColorCard key={id} abbreviation={abbreviation} title={title} src={filePath} />
       ))}
     </Wrapper>

@@ -1,4 +1,4 @@
 import { useContext } from 'react';
-import { ColorCardsContext } from '../context';
+import { ColorContext } from '../context';
 
-export const useColorCards = () => useContext(ColorCardsContext);
+export const useColorCards = () => useContext(ColorContext);

@@ -1,3 +1,3 @@
 import { createContext } from 'react';
 
-export const ColorCardsContext = createContext();
+export const ColorContext = createContext();
