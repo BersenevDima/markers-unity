@@ -4,7 +4,7 @@ import * as style from './card-header.styled';
 
 export const CardHeader = () => (
   <style.Wrapper>
-    <style.Title>Цветовые группы</style.Title>
+    <style.Title> Цветовые группы </style.Title>
     <ThemeSwitcher />
   </style.Wrapper>
 );
