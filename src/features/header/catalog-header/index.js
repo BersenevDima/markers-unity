@@ -1,1 +1,1 @@
-export { CardHeader } from './card-header';
+export { Header } from './card-header';
