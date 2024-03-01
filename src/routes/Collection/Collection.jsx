@@ -1,3 +1,4 @@
+import { Header } from '@/components/Header/Header';
 import React from 'react';
 
-export const Collection = () => <>Collection</>;
+export const Collection = () => <Header />;
