@@ -1,1 +1,1 @@
-export { useColorGroups } from './useColorGroups';
+export { useColorContext } from './useColorContext';

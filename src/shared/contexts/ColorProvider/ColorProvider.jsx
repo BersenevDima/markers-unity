@@ -1,9 +1,9 @@
 import React, { useMemo, useReducer } from 'react';
 import { ColorContext } from './context';
-import { colorGroupsReducer, initialState } from './reducer';
+import { colorReducer, initialState } from './reducer';
 
 export const ColorProvider = ({ children }) => {
-  const [state] = useReducer(colorGroupsReducer, initialState);
+  const [state] = useReducer(colorReducer, initialState);
 
   const value = useMemo(
     () => ({
