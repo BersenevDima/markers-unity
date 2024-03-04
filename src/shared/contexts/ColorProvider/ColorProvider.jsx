@@ -1,15 +1,16 @@
 import React, { useMemo, useReducer } from 'react';
 import { ColorContext } from './context';
-import { colorCardsReducer, initialState } from './reducer';
+import { colorGroupsReducer, initialState } from './reducer';
 
 export const ColorProvider = ({ children }) => {
-  const [state] = useReducer(colorCardsReducer, {
-    initialState,
-  });
+  const [state] = useReducer(colorGroupsReducer, initialState);
 
-  const value = useMemo(() => ({
-    ...state,
-  }));
+  const value = useMemo(
+    () => ({
+      ...state,
+    }),
+    [state],
+  );
 
   return <ColorContext.Provider value={value}>{children}</ColorContext.Provider>;
 };

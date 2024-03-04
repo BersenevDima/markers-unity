@@ -1,1 +1,1 @@
-export * from './ColorCardsProvider';
+export * from './ColorProvider';

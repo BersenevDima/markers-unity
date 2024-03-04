@@ -1,10 +1,10 @@
 import React from 'react';
 import { ColorCard } from '@/entities';
-import { useColorCards } from '@/shared/contexts';
+import { useColorGroups } from '@/shared';
 import { Wrapper } from './ColorCards.styled';
 
 export const ColorCards = () => {
-  const { initionalState } = useColorCards();
+  const { initionalState } = useColorGroups();
 
   return (
     <Wrapper>
