@@ -5,6 +5,7 @@ export const Themes = {
     card: {
       flexDirection: 'row',
       minWidth: '100%',
+      justifyContent: 'space-between',
     },
     cards: {
       flexDirection: 'column',

@@ -3,7 +3,7 @@ import { Arrow } from '@/shared';
 import * as styles from './ColorCard.styles';
 
 export const ColorCard = ({ src, abbreviation, title }) => (
-  <styles.Card>
+  <styles.Wrapper>
     <styles.Preview src={src} alt="Color card preview" />
     <styles.InfoBlock>
       <styles.TextBlock>
@@ -12,5 +12,5 @@ export const ColorCard = ({ src, abbreviation, title }) => (
       </styles.TextBlock>
       <Arrow />
     </styles.InfoBlock>
-  </styles.Card>
+  </styles.Wrapper>
 );
