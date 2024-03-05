@@ -13,3 +13,7 @@ export const Wrapper = styled.footer`
   border-top: 1px solid ${Colors.Seashell};
   width: 100%;
 `;
+
+export const Placehoder = styled.div`
+  height: ${({ height }) => `${height}px`};
+`;
