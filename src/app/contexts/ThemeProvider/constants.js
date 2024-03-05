@@ -15,6 +15,7 @@ export const Themes = {
     card: {
       flexDirection: 'column',
       minWidth: '172px',
+      justifyContent: 'flex-start',
     },
     cards: {
       flexDirection: 'row',
