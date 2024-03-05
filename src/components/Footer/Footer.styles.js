@@ -10,6 +10,7 @@ export const Wrapper = styled.footer`
   display: flex;
   justify-content: space-around;
 
+  background-color: ${Colors.White};
   border-top: 1px solid ${Colors.Seashell};
   width: 100%;
 `;
