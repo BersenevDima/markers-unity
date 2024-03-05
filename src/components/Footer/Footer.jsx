@@ -1,7 +1,7 @@
 import React from 'react';
+import { useElement } from '@/shared';
 import { Placehoder, Wrapper } from './Footer.styles';
 import * as ui from './ui';
-import { useElement } from './hooks';
 
 export const Footer = () => {
   const { elementRef, element } = useElement();
