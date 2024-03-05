@@ -1,11 +1,11 @@
-import { ADD_CARD } from './types';
+import { ADD_CARDS } from './types';
 
 export const colorReducer = (state, action) => {
   switch (action.type) {
-    case ADD_CARD:
+    case ADD_CARDS:
       return {
         ...state,
-        colorGroups: [...state.colorGroups, action.payload],
+        colorGroups: [...state.colorGroups, ...action.payload],
       };
     default:
       return state;

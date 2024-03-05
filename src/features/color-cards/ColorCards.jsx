@@ -1,10 +1,18 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { HTTP_PREFIX, useColorContext } from '@/shared';
 import { ColorCard } from '@/entities';
-import { useColorContext } from '@/shared';
 import { Wrapper } from './ColorCards.styled';
 
 export const ColorCards = () => {
-  const { colorGroups } = useColorContext();
+  const { colorGroups, dispatch } = useColorContext();
+
+  useEffect(() => {
+    fetch(`${HTTP_PREFIX}/api/color_group`)
+      .then((response) => response.json())
+      .then((data) => {
+        dispatch({ type: 'ADD_CARDS', payload: data.colorGroups });
+      });
+  }, [dispatch]);
 
   return (
     <Wrapper>

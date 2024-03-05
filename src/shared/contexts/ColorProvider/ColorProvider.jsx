@@ -3,11 +3,12 @@ import { ColorContext } from './context';
 import { colorReducer, initialState } from './reducer';
 
 export const ColorProvider = ({ children }) => {
-  const [state] = useReducer(colorReducer, initialState);
+  const [state, dispatch] = useReducer(colorReducer, initialState);
 
   const value = useMemo(
     () => ({
       ...state,
+      dispatch,
     }),
     [state],
   );

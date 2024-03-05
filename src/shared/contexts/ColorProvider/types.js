@@ -1,1 +1,1 @@
-export const ADD_CARD = 'src/shared/contexts/ColorProvider/ADD_CARD';
+export const ADD_CARDS = 'ADD_CARDS';
