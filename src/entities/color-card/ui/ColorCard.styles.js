@@ -4,7 +4,6 @@ import styled from 'styled-components';
 
 const pathToCard = ['card'];
 const getCardFlexDirection = ({ theme }) => _get(theme, [...pathToCard, 'flexDirection']);
-const getCardMinWidth = ({ theme }) => _get(theme, [...pathToCard, 'minWidth']);
 const getCardJustifyContent = ({ theme }) => _get(theme, [...pathToCard, 'justifyContent']);
 
 export const Wrapper = styled.div`
@@ -13,21 +12,20 @@ export const Wrapper = styled.div`
   justify-content: ${getCardJustifyContent};
   gap: 4px 16px;
   align-items: center;
-  min-width: ${getCardMinWidth};
   font-family: 'Inter';
 `;
 
 export const Preview = styled.img`
-  width: 172px;
-  height: 76px;
+  width: 100%;
+  max-width: 172px;
+  height: auto;
   border-radius: 8px;
 `;
 
 export const InfoBlock = styled.div`
   display: flex;
   justify-content: space-between;
-  width: 172px;
-  height: 38px;
+  width: 100%;
 `;
 
 export const TextBlock = styled.div`
