@@ -4,21 +4,19 @@ export const Themes = {
   [ThemeTypes.Row]: {
     card: {
       flexDirection: 'row',
-      minWidth: '100%',
       justifyContent: 'space-between',
     },
     cards: {
-      flexDirection: 'column',
+      gridTemplateColumns: 'none',
     },
   },
   [ThemeTypes.Tiles]: {
     card: {
       flexDirection: 'column',
-      minWidth: '172px',
       justifyContent: 'flex-start',
     },
     cards: {
-      flexDirection: 'row',
+      gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
     },
   },
 };
