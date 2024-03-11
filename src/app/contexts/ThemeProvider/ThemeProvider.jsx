@@ -8,10 +8,13 @@ import { Themes } from './constants';
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(ThemeTypes.Row);
 
-  const value = useMemo(() => ({
-    theme,
-    setTheme,
-  }));
+  const value = useMemo(
+    () => ({
+      theme,
+      setTheme,
+    }),
+    [theme, setTheme],
+  );
 
   return (
     <ThemeContext.Provider value={value}>

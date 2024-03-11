@@ -1,9 +1,9 @@
 import React from 'react';
 import { Arrow } from '@/shared';
-import * as styles from './ColorCard.styles';
+import * as styles from './СolorGroupCard.styles';
 
 export const ColorCard = ({ src, abbreviation, title }) => (
-  <styles.Wrapper>
+  <styles.Card>
     <styles.Preview src={src} alt="Color card preview" />
     <styles.InfoBlock>
       <styles.TextBlock>
@@ -12,5 +12,5 @@ export const ColorCard = ({ src, abbreviation, title }) => (
       </styles.TextBlock>
       <Arrow />
     </styles.InfoBlock>
-  </styles.Wrapper>
+  </styles.Card>
 );
