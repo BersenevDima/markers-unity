@@ -1,1 +1,0 @@
-export { GroupColors } from './GroupColors';

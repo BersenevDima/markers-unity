@@ -1,11 +1,27 @@
-export const Paths = {
-  Root: '/',
-  Catalog: '/catalog',
-  GroupColors: ':id',
-  Palette: '/palette',
-  Favorite: '/favorite',
-  Collection: '/collection',
-  Profile: '/profile',
+export const Routes = {
+  Root: {
+    path: '/',
+  },
+  Catalog: {
+    path: '/catalog',
+    subroutes: {
+      id: {
+        path: ':id',
+      },
+    },
+  },
+  Palette: {
+    path: '/palette',
+  },
+  Favorite: {
+    path: '/favorite',
+  },
+  Collection: {
+    path: '/collection',
+  },
+  Profile: {
+    path: '/profile',
+  },
 };
 
 export const Themes = {

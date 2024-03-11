@@ -1,9 +1,9 @@
 import * as shared from '@/shared';
 
 export const NAVIGATION = [
-  { label: 'Каталог', route: shared.Paths.Catalog },
-  { label: 'Палитры', route: shared.Paths.Palette },
-  { label: 'Избранное', route: shared.Paths.Favorite },
-  { label: 'Моя коллекция', route: shared.Paths.Collection },
-  { label: 'Профиль ', route: shared.Paths.Profile },
+  { label: 'Каталог', route: shared.Routes.Catalog.path },
+  { label: 'Палитры', route: shared.Routes.Palette.path },
+  { label: 'Избранное', route: shared.Routes.Favorite.path },
+  { label: 'Моя коллекция', route: shared.Routes.Collection.path },
+  { label: 'Профиль ', route: shared.Routes.Profile.path },
 ];
