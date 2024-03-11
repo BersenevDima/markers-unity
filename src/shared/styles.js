@@ -3,4 +3,5 @@ export const Colors = {
   Dune: '#999999',
   FuscousGrey: '#53524B',
   White: '#FFFFFF',
+  Black: '#333333',
 };
