@@ -35,7 +35,7 @@ export const Label = styled.label`
   color: ${Colors.Black};
 
   svg {
-    fill: black;
+    fill: ${Colors.Black};
   }
 `;
 
