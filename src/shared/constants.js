@@ -1,6 +1,7 @@
 export const Paths = {
   Root: '/',
   Catalog: '/catalog',
+  GroupColors: ':id',
   Palette: '/palette',
   Favorite: '/favorite',
   Collection: '/collection',

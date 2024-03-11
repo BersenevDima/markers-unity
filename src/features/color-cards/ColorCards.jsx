@@ -9,7 +9,7 @@ export const ColorCards = () => {
   return (
     <Wrapper>
       {colorGroups.map(({ id, abbreviation, title, cover: { filePath } }) => (
-        <ColorCard key={id} abbreviation={abbreviation} title={title} src={filePath} />
+        <ColorCard key={id} abbreviation={abbreviation} title={title} src={filePath} id={id} />
       ))}
     </Wrapper>
   );

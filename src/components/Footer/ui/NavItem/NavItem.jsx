@@ -7,7 +7,7 @@ import { Icons } from './constants';
 export const NavItem = ({ label, route }) => {
   const { pathname } = useLocation();
 
-  const color = pathname === route ? shared.Colors.FuscousGrey : shared.Colors.Dune;
+  const color = pathname.includes(route) ? shared.Colors.FuscousGrey : shared.Colors.Dune;
 
   const Icon = Icons[route];
 

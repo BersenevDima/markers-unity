@@ -14,7 +14,16 @@ export const router = createBrowserRouter([
       },
       {
         path: Paths.Catalog,
-        element: <pages.Catalog />,
+        children: [
+          {
+            path: Paths.Catalog,
+            element: <pages.Catalog />,
+          },
+          {
+            path: Paths.GroupColors,
+            element: <pages.GroupColors />,
+          },
+        ],
       },
       {
         path: Paths.Palette,
