@@ -1,1 +1,1 @@
-export { ColorCard } from './ColorCard';
+export { ColorCard } from './ColorGroupCard';
