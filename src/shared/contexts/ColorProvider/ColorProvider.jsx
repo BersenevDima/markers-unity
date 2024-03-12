@@ -1,17 +1,21 @@
-import React, { useMemo, useReducer } from 'react';
+import React from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '@/features/color-cards/api';
 import { ColorContext } from './context';
-import { colorReducer, initialState } from './reducer';
 
 export const ColorProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(colorReducer, initialState);
+  const { data, isLoading, error } = useQuery({
+    queryFn: api.getColorGroups,
+    queryKey: ['colorGroups'],
+  });
 
-  const value = useMemo(
-    () => ({
-      ...state,
-      dispatch,
-    }),
-    [state],
-  );
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
 
-  return <ColorContext.Provider value={value}>{children}</ColorContext.Provider>;
+  if (error) {
+    return <div>{error.message}</div>;
+  }
+
+  return <ColorContext.Provider value={data.colorGroups}>{children}</ColorContext.Provider>;
 };
