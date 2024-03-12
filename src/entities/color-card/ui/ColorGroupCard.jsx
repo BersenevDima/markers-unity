@@ -1,6 +1,6 @@
 import React from 'react';
 import { Arrow } from '@/shared';
-import * as styles from './ColorCard.styles';
+import * as styles from './ColorGroupCard.styles';
 
 export const ColorCard = ({ src, abbreviation, title }) => (
   <styles.Wrapper>

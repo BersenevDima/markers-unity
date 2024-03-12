@@ -1,7 +1,7 @@
 import React from 'react';
 import { ColorCard } from '@/entities';
 import { useColorContext } from '@/shared';
-import { Wrapper } from './ColorCards.styled';
+import { Wrapper } from './ColorGroupCards.styled';
 
 export const ColorCards = () => {
   const { colorGroups } = useColorContext();
