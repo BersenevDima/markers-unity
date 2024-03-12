@@ -1,7 +1,7 @@
 import React from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import * as pages from './routes';
-import { Routes } from './shared';
+import { Paths } from './shared';
 import { Layout } from './components';
 
 export const router = createBrowserRouter([
@@ -9,36 +9,36 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       {
-        path: Routes.Root.path,
+        path: Paths.Root.path,
         element: <pages.Root />,
       },
       {
-        path: Routes.Catalog.path,
+        path: Paths.Catalog.path,
         children: [
           {
-            path: Routes.Catalog.path,
+            path: Paths.Catalog.path,
             element: <pages.Catalog />,
           },
           {
-            path: Routes.Catalog.subroutes.id.path,
+            path: Paths.Catalog.subroutes.id.path,
             element: <pages.ColorGroups />,
           },
         ],
       },
       {
-        path: Routes.Palette.path,
+        path: Paths.Palette.path,
         element: <pages.Palette />,
       },
       {
-        path: Routes.Favorite.path,
+        path: Paths.Favorite.path,
         element: <pages.Favorite />,
       },
       {
-        path: Routes.Collection.path,
+        path: Paths.Collection.path,
         element: <pages.Collection />,
       },
       {
-        path: Routes.Profile.path,
+        path: Paths.Profile.path,
         element: <pages.Profile />,
       },
     ],

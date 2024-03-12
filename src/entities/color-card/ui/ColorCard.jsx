@@ -1,10 +1,10 @@
 import React from 'react';
-import { Arrow, Link, Routes } from '@/shared';
+import { Arrow, Link, Paths } from '@/shared';
 
 import * as styles from './ColorCard.styles';
 
 export const ColorCard = ({ src, abbreviation, title, id }) => (
-  <Link to={`${Routes.Catalog}/${id}`}>
+  <Link to={`${Paths.Catalog}/${id}`}>
     <styles.Wrapper>
       <styles.Preview src={src} alt="Color card preview" />
       <styles.InfoBlock>
