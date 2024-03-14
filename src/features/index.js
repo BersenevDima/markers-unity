@@ -1,2 +1,2 @@
-export * from './ColorGroup-cards';
+export * from './color-group-cards';
 export * from './header';
