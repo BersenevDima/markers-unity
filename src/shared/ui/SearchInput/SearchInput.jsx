@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { Loupe } from '@/shared/ui';
+import { Loupe } from '../Icons/Loupe';
 import { Input, Container } from './SearchInput.styles';
 
 export const SearchInput = forwardRef(({ placeholder = 'Поиск', value, onChange }, ref) => (

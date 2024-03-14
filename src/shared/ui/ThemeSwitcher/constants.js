@@ -1,4 +1,5 @@
-import { Rows, Tiles } from '@/shared/ui';
+import { Rows } from '../Icons/Rows';
+import { Tiles } from '../Icons/Tiles';
 
 export const Icons = {
   row: Rows,
