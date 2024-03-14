@@ -1,1 +1,0 @@
-export { useColorContext } from './useColorContext';
