@@ -1,1 +1,1 @@
-export * from './ColorGroup-card';
+export * from './color-group-card';
