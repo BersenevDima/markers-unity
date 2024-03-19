@@ -12,7 +12,7 @@ const MOCKS = [
           cover: {
             id: 1,
             fileName: 'blue violet',
-            filePath: './BV.png',
+            filePath: 'mock/color_group/BV.png',
           },
         },
         {
@@ -22,7 +22,7 @@ const MOCKS = [
           cover: {
             id: 2,
             fileName: 'violet',
-            filePath: './V.png',
+            filePath: 'mock/color_group/V.png',
           },
         },
         {
@@ -32,7 +32,7 @@ const MOCKS = [
           cover: {
             id: 3,
             fileName: 'red violet',
-            filePath: './RV.png',
+            filePath: 'mock/color_group/RV.png',
           },
         },
         {
@@ -42,7 +42,7 @@ const MOCKS = [
           cover: {
             id: 4,
             fileName: 'red',
-            filePath: './R.png',
+            filePath: 'mock/color_group/R.png',
           },
         },
         {
@@ -52,7 +52,7 @@ const MOCKS = [
           cover: {
             id: 5,
             fileName: 'yellow red',
-            filePath: './YR.png',
+            filePath: 'mock/color_group/YR.png',
           },
         },
         {
@@ -62,7 +62,7 @@ const MOCKS = [
           cover: {
             id: 6,
             fileName: 'yellow',
-            filePath: './Y.png',
+            filePath: 'mock/color_group/Y.png',
           },
         },
         {
@@ -72,7 +72,7 @@ const MOCKS = [
           cover: {
             id: 7,
             fileName: 'yellow green',
-            filePath: './YG.png',
+            filePath: 'mock/color_group/YG.png',
           },
         },
         {
@@ -82,7 +82,7 @@ const MOCKS = [
           cover: {
             id: 8,
             fileName: 'green',
-            filePath: './G.png',
+            filePath: 'mock/color_group/G.png',
           },
         },
         {
@@ -92,7 +92,7 @@ const MOCKS = [
           cover: {
             id: 9,
             fileName: 'blue green',
-            filePath: './BG.png',
+            filePath: 'mock/color_group/BG.png',
           },
         },
       ],
