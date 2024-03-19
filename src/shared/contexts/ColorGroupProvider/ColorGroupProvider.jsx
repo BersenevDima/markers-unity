@@ -4,14 +4,10 @@ import { api } from '@/features/color-group-cards/api';
 import { ColorGroupContext } from './context';
 
 export const ColorGroupProvider = ({ children }) => {
-  const { data, isLoading } = useQuery({
+  const query = useQuery({
     queryFn: api.getColorGroups,
     queryKey: ['colorGroups'],
   });
 
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
-
-  return <ColorGroupContext.Provider value={data}>{children}</ColorGroupContext.Provider>;
+  return <ColorGroupContext.Provider value={query}>{children}</ColorGroupContext.Provider>;
 };

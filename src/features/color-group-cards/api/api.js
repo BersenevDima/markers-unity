@@ -6,5 +6,5 @@ const apiClient = axios.create({
 });
 
 export const api = {
-  getColorGroups: async () => (await apiClient.get('/color_group')).data,
+  getColorGroups: () => apiClient.get('/color_group'),
 };
