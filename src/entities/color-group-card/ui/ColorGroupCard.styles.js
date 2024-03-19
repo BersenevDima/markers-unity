@@ -34,13 +34,13 @@ export const TextBlock = styled.div`
   flex-direction: column;
 `;
 export const Abbreviation = styled.strong`
-  color: ${Colors.Black};
+  color: ${Colors.Dune};
   line-height: 20px;
   font-weight: 500px;
   font-size: 17px;
 `;
 
 export const Title = styled.span`
-  color: ${Colors.Black};
+  color: ${Colors.Dune};
   opacity: 50%;
 `;

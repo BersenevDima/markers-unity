@@ -1,15 +1,15 @@
 import React from 'react';
-import { ColorProvider, Container, SearchInput, Flex } from '@/shared';
-import { ColorCards, Header } from '@/features';
+import { Container, SearchInput, Flex, ColorGroupProvider } from '@/shared';
+import { Header as CatalogHeader, ColorGroupCards } from '@/features';
 
 export const Catalog = () => (
   <Container>
-    <Flex gap="24px" flexDirection="column">
-      <ColorProvider>
-        <Header />
+    <Flex gap="24px" flexdirection="column">
+      <ColorGroupProvider>
+        <CatalogHeader />
         <SearchInput />
-        <ColorCards />
-      </ColorProvider>
+        <ColorGroupCards />
+      </ColorGroupProvider>
     </Flex>
   </Container>
 );
