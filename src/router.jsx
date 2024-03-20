@@ -9,27 +9,36 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       {
-        path: Paths.Root,
+        path: Paths.Root.path,
         element: <pages.Root />,
       },
       {
-        path: Paths.Catalog,
-        element: <pages.Catalog />,
+        path: Paths.Catalog.path,
+        children: [
+          {
+            path: Paths.Catalog.path,
+            element: <pages.Catalog />,
+          },
+          {
+            path: Paths.Catalog.subroutes.id.path,
+            element: <pages.ColorGroups />,
+          },
+        ],
       },
       {
-        path: Paths.Palette,
+        path: Paths.Palette.path,
         element: <pages.Palette />,
       },
       {
-        path: Paths.Favorite,
+        path: Paths.Favorite.path,
         element: <pages.Favorite />,
       },
       {
-        path: Paths.Collection,
+        path: Paths.Collection.path,
         element: <pages.Collection />,
       },
       {
-        path: Paths.Profile,
+        path: Paths.Profile.path,
         element: <pages.Profile />,
       },
     ],
