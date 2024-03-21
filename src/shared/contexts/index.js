@@ -1,1 +1,1 @@
-export * from './ColorProvider';
+export * from './ColorGroupProvider';

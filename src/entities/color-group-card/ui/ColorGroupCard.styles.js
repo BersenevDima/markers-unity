@@ -1,3 +1,4 @@
+import { Colors } from '@/shared';
 import _get from 'lodash/get';
 
 import styled from 'styled-components';
@@ -33,11 +34,13 @@ export const TextBlock = styled.div`
   flex-direction: column;
 `;
 export const Abbreviation = styled.strong`
+  color: ${Colors.Dune};
   line-height: 20px;
   font-weight: 500px;
   font-size: 17px;
 `;
 
 export const Title = styled.span`
+  color: ${Colors.Dune};
   opacity: 50%;
 `;
