@@ -9,15 +9,17 @@ export const Wrapper = styled.label`
 
   border-radius: 100px;
   border: 1px solid ${Colors.Black};
-  padding: 2px 16px;
+  padding: 8px 16px;
 
   cursor: pointer;
 
   input[type='radio']:checked + && {
     background-color: ${Colors.Black};
+
     Label {
       color: ${Colors.White};
     }
+
     svg {
       fill: ${Colors.White};
     }
@@ -28,11 +30,13 @@ export const Label = styled.label`
   display: flex;
   align-items: center;
   gap: 4px;
+
   font-family: 'Inter';
   cursor: pointer;
   color: ${Colors.Black};
+
   svg {
-    fill: black;
+    fill: ${Colors.Black};
   }
 `;
 
