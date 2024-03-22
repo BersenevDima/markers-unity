@@ -10,6 +10,6 @@ export const ServerErrorModal = () => (
       <br />
       попробуйте обновить страницу
     </Subtitle>
-    <Button>Обновить</Button>
+    <Button onClick={() => window.location.reload()}>Обновить</Button>
   </Modal>
 );
