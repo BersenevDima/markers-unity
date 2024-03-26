@@ -8,20 +8,20 @@ export const Wrapper = styled.label`
   justify-content: center;
 
   border-radius: 100px;
-  border: 1px solid ${Colors.Black};
+  border: 1px solid ${Colors.Dune};
   padding: 8px 16px;
 
   cursor: pointer;
 
   input[type='radio']:checked + && {
     background-color: ${Colors.Black};
-
     Label {
       color: ${Colors.White};
-    }
-
-    svg {
-      fill: ${Colors.White};
+      svg {
+        path {
+          fill: ${Colors.White};
+        }
+      }
     }
   }
 `;
@@ -33,11 +33,7 @@ export const Label = styled.label`
 
   font-family: 'Inter';
   cursor: pointer;
-  color: ${Colors.Black};
-
-  svg {
-    fill: ${Colors.Black};
-  }
+  color: ${Colors.Dune};
 `;
 
 export const Input = styled.input`
