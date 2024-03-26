@@ -2,11 +2,11 @@ import styled from 'styled-components';
 import { Colors } from '@/shared/styles';
 
 export const Wrapper = styled.label`
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 
+  width: 100%;
   border-radius: 100px;
   border: 1px solid ${Colors.Dune};
   padding: 8px 16px;

@@ -4,3 +4,4 @@ export * from './Container';
 export * from './ThemeSwitcher';
 export * from './SearchInput';
 export * from './Flex';
+export * from './Filter';
