@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "cross-env PORT=3000 vite",
+    "dev": "cross-env API_URL=http://markersunity.dev.unit6.ru PORT=3000 vite",
     "build": "vite build"
   },
   "dependencies": {
@@ -35,7 +35,6 @@
     "husky": "8.0.0",
     "lint-staged": "15.2.0",
     "prettier": "3.2.4",
-    "vite": "5.0.8",
-    "vite-plugin-mock-dev-server": "1.4.7"
+    "vite": "5.0.8"
   }
 }
