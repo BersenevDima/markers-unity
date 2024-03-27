@@ -5,7 +5,7 @@ import { Container } from '@/shared';
 
 export const ColorInformation = () => (
   <Container>
-    <ColorInformationHeader number="" title="" />
-    <ColorPreview src="" />
+    <ColorInformationHeader />
+    <ColorPreview />
   </Container>
 );

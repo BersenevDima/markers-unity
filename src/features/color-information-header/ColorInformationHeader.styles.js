@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { Colors } from '@/shared';
 
 export const Wrapper = styled.div`
   display: flex;
@@ -21,5 +22,5 @@ export const Number = styled.strong`
 
 export const Title = styled.span`
   font-size: 13px;
-  opacity: 50%;
+  color: ${Colors.Dune}80;
 `;
