@@ -31,3 +31,15 @@ export const Themes = {
 
 // Пока так
 export const HTTP_PREFIX = `http://localhost:${process.env.PORT}`;
+
+export const UiTypes = {
+  Medium: 'medium',
+  Large: 'large',
+  Circular: 'circular',
+};
+
+export const ComponentThemes = {
+  Light: 'light',
+  Dark: 'dark',
+  Transparent: 'transparent',
+};

@@ -1,15 +1,16 @@
 import React from 'react';
-import { Button, MarkersWithNotebook, Modal, Subtitle, Title } from '@/shared';
+import { Button, UiTypes, ComponentThemes, MarkersWithNotebook, Modal, Content } from '@/shared';
 
 export const ServerErrorModal = () => (
   <Modal>
     <MarkersWithNotebook />
-    <Title>Что-то пошло не так</Title>
-    <Subtitle>
-      Вашей вины в этом нет,
-      <br />
-      попробуйте обновить страницу
-    </Subtitle>
-    <Button onClick={() => window.location.reload()}>Обновить</Button>
+    <Content />
+    <Button
+      theme={ComponentThemes.Dark}
+      types={UiTypes.Large}
+      onClick={() => window.location.reload()}
+    >
+      Обновить
+    </Button>
   </Modal>
 );
