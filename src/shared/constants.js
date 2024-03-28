@@ -29,9 +29,6 @@ export const Themes = {
   Tiles: 'tiles',
 };
 
-// Пока так
-export const HTTP_PREFIX = `http://localhost:${process.env.PORT}`;
-
 export const UiTypes = {
   Medium: 'medium',
   Large: 'large',
@@ -43,3 +40,5 @@ export const ComponentThemes = {
   Dark: 'dark',
   Transparent: 'transparent',
 };
+export const API_PREFIX = 'api/v1/mobile/';
+export const API_SERVER = process.env.API_URL;
