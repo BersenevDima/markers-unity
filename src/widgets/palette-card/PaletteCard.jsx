@@ -10,9 +10,9 @@ const ColorCoversList = ({ covers }) => (
 export const PaletteCard = ({ src, covers, title, number, icon }) => (
   <styles.Wrapper>
     <styles.СoverWrapper>
-      <styles.A>
+      <styles.CoverBlock>
         <styles.Cover src={src} />
-      </styles.A>
+      </styles.CoverBlock>
       <ColorCoversList covers={covers} />
     </styles.СoverWrapper>
     <styles.PaletteSubscribe>

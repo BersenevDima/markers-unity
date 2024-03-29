@@ -18,6 +18,8 @@ export const ColorCovers = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 2px;
+  overflow: auto;
 `;
 
 export const ColorCoverImage = styled.img`
@@ -25,7 +27,7 @@ export const ColorCoverImage = styled.img`
   height: auto;
 `;
 
-export const A = styled.div`
+export const CoverBlock = styled.div`
   display: flex;
 `;
 export const Cover = styled.img`
