@@ -2,16 +2,16 @@ import { Colors } from '@/shared';
 import styled from 'styled-components';
 
 export const Wrapper = styled.div`
-  max-width: 202px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-width: 202px;
 `;
 export const СoverWrapper = styled.div`
   display: flex;
+  gap: 2px;
   max-height: 157px;
   max-width: 202px;
-  gap: 2px;
 `;
 
 export const ColorCovers = styled.div`
