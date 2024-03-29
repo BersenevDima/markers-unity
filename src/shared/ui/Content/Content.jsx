@@ -1,15 +1,15 @@
 import React from 'react';
-import { Wrapper } from './Content.styles';
 import { Title } from '../Title';
 import { Subtitle } from '../Subtitle';
+import { Flex } from '../Flex';
 
 export const Content = () => (
-  <Wrapper>
+  <Flex gap="8px" flexdirection="column">
     <Title>Что-то пошло не так</Title>
     <Subtitle>
       Вашей вины в этом нет,
       <br />
       попробуйте обновить страницу
     </Subtitle>
-  </Wrapper>
+  </Flex>
 );
