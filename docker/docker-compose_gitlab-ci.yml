@@ -1,0 +1,24 @@
+version: '2.4'
+networks:
+  intra_net:
+    external: true
+    name: markers_unity_intra_net
+
+services:
+  public_front_app:
+    image: ${PUBLIC_FRONT_APP_IMAGE}:${PUBLIC_FRONT_APP_TAG}
+    restart: unless-stopped
+    mem_limit: 64m
+    memswap_limit: 64m
+    env_file:
+    - public_front_app.env
+    volumes:
+    - /etc/localtime:/etc/localtime:ro
+    networks:
+    - intra_net
+    logging:
+      driver: journald
+      options:
+        tag: "{{.Name}}"
+    labels:
+      io.rancher.container.hostname_override: container_name

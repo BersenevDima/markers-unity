@@ -1,0 +1,174 @@
+services:
+- docker:24-dind
+
+variables:
+  GIT_DEPTH: "1"
+  # Instruct Testcontainers to use the daemon of DinD.
+  DOCKER_HOST: "tcp://docker:2375"
+  # Improve performance with overlayfs.
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+  FF_NETWORK_PER_BUILD: "true"
+
+stages:
+- build
+- pack
+- deploy
+
+default:
+  tags:
+  - markers-unity-test-office-runner
+
+# -- ANCHOR: build application --
+.build_application: &build_application
+  stage: build
+  image: node:20.12.0
+  cache:
+    key: build-cache
+    paths:
+    - node_modules
+  artifacts:
+    paths:
+    - dist
+    - docker
+    expire_in: 14 day
+  script:
+  - export APP_VERSION=${CI_COMMIT_BRANCH:-${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-${CI_COMMIT_TAG:-_}}}__${CI_PIPELINE_ID} && echo ${APP_VERSION}
+  - export APP_DIR=$(pwd) && echo ${APP_DIR}
+  - export NODE_ENV=${DEPLOY_TYPE}
+  - ls -lah
+  - npm install
+  - NODE_ENV=development && npm install
+  - npm run build:${BUILD_VARIANT}
+  - echo "$CI_COMMIT_SHA" > ${APP_DIR}/dist/HEAD
+  - echo "$APP_VERSION" > ${APP_DIR}/dist/APP_VERSION
+
+# -- ANCHOR: pack to the docker container --
+.create_docker_image: &create_docker_image
+  stage: pack
+  image: docker:24
+  cache: {}
+  before_script:
+  - echo "CI_JOB_TOKEN - ${CI_JOB_TOKEN}"; echo "CI_REGISTRY - ${CI_REGISTRY}"; echo "CI_JOB_TOKEN - ${CI_JOB_TOKEN}"; echo "${CI_JOB_TOKEN}" | docker login --username gitlab-ci-token "${CI_REGISTRY}" --password-stdin
+  script:
+  - export APP_VERSION=${CI_COMMIT_BRANCH:-${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-${CI_COMMIT_TAG:-_}}}__${CI_PIPELINE_ID}
+  - export APP_DIR=$(pwd) && echo ${APP_DIR}
+  - ls -lah
+  - ls -lah ./dist/
+  - ls -lah ./docker/
+  - docker pull ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest || true
+  - docker build
+    --cache-from ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest
+    --file ${APP_DIR}/docker/Dockerfile_gitlab-ci
+    --build-arg NODE_ENV=${DEPLOY_TYPE}
+    --tag ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest
+    --tag ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${CI_COMMIT_BRANCH:-${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-${CI_COMMIT_TAG:-_}}}__${CI_PIPELINE_ID}
+    ${APP_DIR}
+  - docker push ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:latest
+  - docker push ${CI_REGISTRY_IMAGE}/${IMAGE_NAME}:${CI_COMMIT_BRANCH:-${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-${CI_COMMIT_TAG:-_}}}__${CI_PIPELINE_ID}
+
+# -- ANCHOR: prepare ssh key/register destination host --
+.ssh_key: &ssh_key
+  before_script:
+  - >
+    if [[ -z "${SSH_PRIVATE_KEY}" ]]; then
+      echo "ERR not set variable or not protect."
+      exit 1
+    fi
+  - apk add --no-cache --update openssh-client rsync
+  - eval $(ssh-agent -s)
+  - echo "${SSH_PRIVATE_KEY}" | tr -d '\r' | ssh-add - > /dev/null
+  - mkdir -p ~/.ssh
+  - chmod 700 ~/.ssh
+  - echo "${SSH_KNOWN_HOSTS}" > ~/.ssh/known_hosts
+  - chmod 644 ~/.ssh/known_hosts
+
+# -- ANCHOR: common deploy configuration --
+.deploy_prepare: &deploy_prepare
+  stage: deploy
+  image: docker:24
+  cache: {}
+
+# -- ANCHOR: deploy process to the environment (test/prod/etc...) --
+.deploy_to_env: &deploy_to_env
+  script:
+  - export APP_DIR=$(pwd) && echo ${APP_DIR}
+  - export MODULE_DIR=$(echo ${MODULE_NAME} | awk '{print toupper(substr($0,0,1))tolower(substr($0,2))}')
+  - export MODULE_UPPER=$(echo ${MODULE_NAME} | tr [:lower:] [:upper:])
+  - export MODULE_LOWER=$(echo ${MODULE_NAME} | tr [:upper:] [:lower:])
+  - echo ${MODULE_DIR}
+  - echo ${MODULE_UPPER}
+  - echo ${MODULE_LOWER}
+  - ls -lah
+  - hostname
+  - ip r s
+  - ssh ${SSH_USER}@${SERVER} -p ${SSH_PORT} -t 'set -e ;
+    mkdir -p '${PROJECT_DIR}
+  - scp -P ${SSH_PORT} ${APP_DIR}/docker/docker-compose_gitlab-ci.yml ${SSH_USER}@${SERVER}:${PROJECT_DIR}/docker-compose.yml
+  - echo "init env -- .env"
+  - echo "DEPLOY_TYPE"=${DEPLOY_TYPE} >> ./.env_${MODULE_LOWER}_${DEPLOY_TYPE}
+  - echo "${MODULE_UPPER}_FRONT_APP_IMAGE=${CI_REGISTRY_IMAGE}/${IMAGE_NAME}" >> ./.env_${MODULE_LOWER}_${DEPLOY_TYPE}
+  - echo "${MODULE_UPPER}_FRONT_APP_TAG=${CI_COMMIT_BRANCH:-${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-${CI_COMMIT_TAG:-_}}}__${CI_PIPELINE_ID}" >> ./.env_${MODULE_LOWER}_${DEPLOY_TYPE}
+  - scp ./.env_${MODULE_LOWER}_${DEPLOY_TYPE} ${SSH_USER}@${SERVER}:${PROJECT_DIR}/.env_${MODULE_LOWER}_${DEPLOY_TYPE}
+  - echo "init env -- ${MODULE_LOWER}_front_app.env"
+  - echo "APP_VERSION=${CI_COMMIT_BRANCH:-${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-${CI_COMMIT_TAG:-_}}}__${CI_PIPELINE_ID}" >> ./${MODULE_LOWER}_front_app.env_${DEPLOY_TYPE}
+  - echo "NODE_ENV=${DEPLOY_TYPE}" >> ./${MODULE_LOWER}_front_app.env_${DEPLOY_TYPE}
+  - scp ./${MODULE_LOWER}_front_app.env_${DEPLOY_TYPE} ${SSH_USER}@${SERVER}:${PROJECT_DIR}/${MODULE_LOWER}_front_app.env_${DEPLOY_TYPE}
+  - echo "publish env"
+  - ssh ${SSH_USER}@${SERVER} -p ${SSH_PORT} -t 'set -e ;
+    cd '${PROJECT_DIR}' ;
+    cat .env_* > .env ;
+    cat '${MODULE_LOWER}'_front_app.env_* > '${MODULE_LOWER}'_front_app.env ;
+    cat .env > /dev/null ;
+    cat '${MODULE_LOWER}'_front_app.env > /dev/null ;
+    docker-compose -f docker-compose.yml pull &&
+    docker-compose -f docker-compose.yml up -t 30 -d'
+
+# -- STEP: build application--
+public_test_build:
+  <<: *build_application
+  variables:
+    MODULE_NAME: public
+    DEPLOY_TYPE: production
+    BUILD_VARIANT: test
+    API_PATH: '$TEST_API_PATH'
+  only:
+  - dev
+  - STAPP-176
+
+# -- STEP: pack to the docker container --
+public_test_image:
+  dependencies:
+  - public_test_build
+  needs: ["public_test_build"]
+  <<: *create_docker_image
+  variables:
+    MODULE_NAME: public
+    DEPLOY_TYPE: production
+    IMAGE_NAME: 'markers-unity-front-public'
+  only:
+  - dev
+  - STAPP-176
+  interruptible: true
+
+# -- STEP: deploy process to the environment (test/prod/etc...) --
+public_test_server:
+  dependencies:
+  - public_test_image
+  needs: ["public_test_image"]
+  <<: *deploy_prepare
+  variables:
+    SSH_KNOWN_HOSTS: '$TEST_SSH_KNOWN_HOSTS'
+    SSH_PRIVATE_KEY: '$TEST_SSH_PRIVATE_KEY'
+    SSH_USER: '$TEST_SSH_USER'
+    SERVER: '$TEST_SERVER'
+    SSH_PORT: '$TEST_SERVER_SSH_PORT'
+    PROJECT_DIR: '$TEST_PROJECT_DIR'
+    MODULE_NAME: public
+    DEPLOY_TYPE: production
+    IMAGE_NAME: 'markers-unity-front-public'
+  <<: *ssh_key
+  <<: *deploy_to_env
+  only:
+  - dev
+  - STAPP-176

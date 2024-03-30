@@ -5,7 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "cross-env API_URL=http://markersunity.dev.unit6.ru PORT=3000 vite",
-    "build": "vite build"
+    "build": "vite build",
+    "build:test": "vite build"
+  },
+  "browserslist": [
+    ">0.25%",
+    "not dead",
+    "not op_mini all"
+  ],
+  "engines": {
+    "npm": ">=9.6.4 <11.0.0",
+    "node": ">=20.0.0 <21.0.0"
   },
   "dependencies": {
     "@tanstack/react-query": "5.17.15",
