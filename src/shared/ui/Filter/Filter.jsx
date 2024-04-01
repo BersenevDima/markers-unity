@@ -1,11 +1,6 @@
 import React from 'react';
 import * as styles from './Filter.styles';
-import { Icons } from './constants';
-
-const MarkerIcon = ({ cover, fill }) => {
-  const Icon = Icons[cover];
-  return <Icon fill={fill} width={7} height={6} />;
-};
+import { MarkerIcon } from './constants';
 
 export const Filter = ({ id, name, text, cover = null, defaultChecked }) => (
   <>

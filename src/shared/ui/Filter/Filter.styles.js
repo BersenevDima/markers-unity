@@ -14,9 +14,11 @@ export const Wrapper = styled.label`
   cursor: pointer;
 
   input[type='radio']:checked + && {
-    background-color: ${Colors.Black};
+    background-color: ${Colors.Dune};
+
     Label {
       color: ${Colors.White};
+
       svg {
         path {
           fill: ${Colors.White};
