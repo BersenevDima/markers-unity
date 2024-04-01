@@ -4,8 +4,18 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "cross-env PORT=3000 vite",
-    "build": "vite build"
+    "dev": "cross-env API_URL=http://markersunity.dev.unit6.ru PORT=3000 vite",
+    "build": "vite build",
+    "build:test": "vite build"
+  },
+  "browserslist": [
+    ">0.25%",
+    "not dead",
+    "not op_mini all"
+  ],
+  "engines": {
+    "npm": ">=9.6.4 <11.0.0",
+    "node": ">=20.0.0 <21.0.0"
   },
   "dependencies": {
     "@tanstack/react-query": "5.17.15",
@@ -35,7 +45,6 @@
     "husky": "8.0.0",
     "lint-staged": "15.2.0",
     "prettier": "3.2.4",
-    "vite": "5.0.8",
-    "vite-plugin-mock-dev-server": "1.4.7"
+    "vite": "5.0.8"
   }
 }

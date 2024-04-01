@@ -1,10 +1,10 @@
-import { HTTP_PREFIX } from '@/shared/constants';
+import { API_PREFIX } from '@/shared/constants';
 import axios from 'axios';
 
 const apiClient = axios.create({
-  baseURL: `${HTTP_PREFIX}/api`,
+  baseURL: `${API_PREFIX}/ColorGroups`,
 });
 
 export const api = {
-  getColorGroups: () => apiClient.get('/color_group'),
+  getColorGroups: () => apiClient.get(),
 };
