@@ -20,11 +20,15 @@ export const ColorCovers = styled.div`
   justify-content: space-between;
   gap: 2px;
   overflow: auto;
+  scrollbar-width: thin;
+  &::-webkit-scrollbar {
+    width: 1px;
+  }
 `;
 
 export const ColorCoverImage = styled.img`
   width: 100%;
-  height: auto;
+  height: 100%;
 `;
 
 export const CoverBlock = styled.div`

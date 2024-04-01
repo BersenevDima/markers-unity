@@ -1,4 +1,5 @@
 import React from 'react';
+import { CheckMark } from '@/shared';
 import * as styles from './PaletteCard.styles';
 
 const ColorCoversList = ({ covers }) => (
@@ -7,7 +8,7 @@ const ColorCoversList = ({ covers }) => (
   </styles.ColorCovers>
 );
 
-export const PaletteCard = ({ src, covers, title, number, icon }) => (
+export const PaletteCard = ({ src, covers, title, number }) => (
   <styles.Wrapper>
     <styles.СoverWrapper>
       <styles.CoverBlock>
@@ -20,7 +21,7 @@ export const PaletteCard = ({ src, covers, title, number, icon }) => (
         <styles.Title>{title}</styles.Title>
         <styles.Number>{number}</styles.Number>
       </styles.TextBlock>
-      <img src={icon} alt="MM" />
+      <CheckMark />
     </styles.PaletteSubscribe>
   </styles.Wrapper>
 );
