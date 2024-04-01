@@ -4,3 +4,8 @@ export * from './Container';
 export * from './ThemeSwitcher';
 export * from './SearchInput';
 export * from './Flex';
+export * from './Content';
+export * from './Modal';
+export * from './Subtitle';
+export * from './Title';
+export * from './Button';
