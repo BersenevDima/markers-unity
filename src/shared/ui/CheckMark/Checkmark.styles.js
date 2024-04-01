@@ -1,3 +1,4 @@
+import { Colors } from '@/shared/styles';
 import styled from 'styled-components';
 
 export const CheckBox = styled.input`
@@ -6,10 +7,12 @@ export const CheckBox = styled.input`
 
 export const Wrapper = styled.label`
   display: inline-block;
+
   cursor: pointer;
+
   ${CheckBox}:checked + && {
     svg {
-      fill: #333333;
+      fill: ${Colors.Dune};
     }
   }
 `;
