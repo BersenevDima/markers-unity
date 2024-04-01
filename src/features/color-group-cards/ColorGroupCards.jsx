@@ -1,13 +1,18 @@
 import React from 'react';
 import { ColorGroupCard } from '@/entities';
 import { useColorGroupContext } from '@/shared';
+import { ServerErrorModal } from '@/widgets';
 import { Wrapper } from './ColorGroupCards.styled';
 
 export const ColorGroupCards = () => {
-  const { data: { data } = {}, isLoading } = useColorGroupContext();
+  const { data: { data } = {}, isLoading, isError } = useColorGroupContext();
 
   if (isLoading) {
     return <div>Loading</div>;
+  }
+
+  if (isError) {
+    return <ServerErrorModal />;
   }
 
   return (
