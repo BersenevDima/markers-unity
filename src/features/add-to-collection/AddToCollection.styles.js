@@ -8,10 +8,11 @@ export const Wrapper = styled.label`
 
   gap: 8px;
   padding: 8px 12px;
-  background-color: ${({ backgroundColor }) => backgroundColor};
   border: 1px solid ${Colors.Dune};
   border-radius: 8px;
   cursor: pointer;
+
+  ${({ theme }) => theme};
 `;
 
 export const Checkbox = styled.input`
@@ -19,7 +20,6 @@ export const Checkbox = styled.input`
 `;
 
 export const Text = styled.span`
-  color: ${({ textColor }) => textColor};
   font-family: 'Inter';
   font-size: 13px;
   font-weight: 400;
