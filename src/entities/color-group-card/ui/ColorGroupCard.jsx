@@ -5,7 +5,7 @@ import * as styles from './ColorGroupCard.styles';
 export const ColorGroupCard = ({ src, abbreviation, title, id }) => (
   <Link to={`${Paths.Catalog.path}/${id}`}>
     <styles.Wrapper>
-      <styles.Preview src={`${API_SERVER}/${src}`} alt="Color card preview" />
+      <styles.Preview src={`${API_SERVER}${src}`} alt="Color card preview" />
       <styles.InfoBlock>
         <styles.TextBlock>
           <styles.Abbreviation>{abbreviation}</styles.Abbreviation>
