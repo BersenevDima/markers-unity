@@ -12,7 +12,7 @@ export const Wrapper = styled.div`
   flex-direction: ${getCardFlexDirection};
   justify-content: ${getCardJustifyContent};
   gap: 4px 16px;
-  //align-items: center;
+  align-items: center;
   font-family: 'Inter';
 `;
 
@@ -23,12 +23,9 @@ export const Cover = styled.img`
   border-radius: 8px;
 `;
 
-export const Markers = styled.ul`
-  display: flex;
-  gap: 4px;
-`;
-
 export const InfoBlock = styled.div`
+  display: flex;
+  flex-direction: column;
   width: 100%;
 `;
 
@@ -41,10 +38,11 @@ export const Number = styled.strong`
   color: ${Colors.Dune};
   line-height: 20px;
   font-weight: 500px;
+  padding: 8px 0 2px 0;
   font-size: 17px;
 `;
 
 export const Title = styled.span`
-  color: ${Colors.Dune};
-  opacity: 50%;
+  color: ${Colors.Dune}80;
+  font-size: 13px;
 `;
