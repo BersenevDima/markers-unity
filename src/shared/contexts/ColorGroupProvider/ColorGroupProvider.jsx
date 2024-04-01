@@ -7,6 +7,7 @@ export const ColorGroupProvider = ({ children }) => {
   const query = useQuery({
     queryFn: api.getColorGroups,
     queryKey: ['colorGroups'],
+    retry: false,
   });
 
   return <ColorGroupContext.Provider value={query}>{children}</ColorGroupContext.Provider>;

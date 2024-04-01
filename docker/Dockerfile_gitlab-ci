@@ -1,0 +1,6 @@
+FROM nginx:alpine as base
+
+COPY docker/markers-unity.conf /etc/nginx/conf.d/markers-unity.conf
+
+WORKDIR /markers-unity/
+COPY dist/. ./.
