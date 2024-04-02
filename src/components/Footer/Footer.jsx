@@ -9,8 +9,8 @@ export const Footer = () => {
   return (
     <>
       <Wrapper ref={elementRef}>
-        {ui.NAVIGATION.map(({ label, route }) => (
-          <ui.NavItem key={route} label={label} route={route} />
+        {ui.NAVIGATION.map(({ label, route, getStyles }) => (
+          <ui.NavItem key={route} label={label} route={route} getStyles={getStyles} />
         ))}
       </Wrapper>
       <Placehoder height={element?.offsetHeight} />

@@ -1,9 +1,45 @@
 import * as shared from '@/shared';
 
 export const NAVIGATION = [
-  { label: 'Каталог', route: shared.Paths.Catalog.path },
-  { label: 'Палитры', route: shared.Paths.Palette.path },
-  { label: 'Избранное', route: shared.Paths.Favorite.path },
-  { label: 'Моя коллекция', route: shared.Paths.Collection.path },
-  { label: 'Профиль ', route: shared.Paths.Profile.path },
+  {
+    label: 'Каталог',
+    route: shared.Paths.Catalog.path,
+    getStyles: ({ isActive }) => ({
+      fill: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
+      stroke: 'none',
+    }),
+  },
+  {
+    label: 'Палитры',
+    route: shared.Paths.Palette.path,
+    getStyles: ({ isActive }) => ({
+      fill: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
+      stroke: 'none',
+    }),
+  },
+  {
+    label: 'Избранное',
+    route: shared.Paths.Favorite.path,
+
+    getStyles: ({ isActive }) => ({
+      fill: 'none',
+      stroke: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
+    }),
+  },
+  {
+    label: 'Моя коллекция',
+    route: shared.Paths.Collection.path,
+    getStyles: ({ isActive }) => ({
+      fill: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
+      stroke: 'none',
+    }),
+  },
+  {
+    label: 'Профиль ',
+    route: shared.Paths.Profile.path,
+    getStyles: ({ isActive }) => ({
+      fill: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
+      stroke: 'none',
+    }),
+  },
 ];
