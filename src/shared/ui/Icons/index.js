@@ -8,3 +8,8 @@ export * from './Tiles';
 export * from './Arrow';
 export * from './Loupe';
 export * from './MarkersWithNotebook';
+export * from './Circle';
+export * from './Drop';
+export * from './Oval';
+export * from './Square';
+export * from './Ellipse';
