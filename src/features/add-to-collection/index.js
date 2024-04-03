@@ -1,0 +1,1 @@
+export { AddToCollection } from './AddToCollection';
