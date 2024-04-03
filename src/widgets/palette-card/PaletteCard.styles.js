@@ -5,11 +5,13 @@ export const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+
   max-width: 202px;
 `;
 export const СoverWrapper = styled.div`
   display: flex;
   gap: 2px;
+
   max-height: 157px;
   max-width: 202px;
 `;
@@ -19,8 +21,10 @@ export const ColorCovers = styled.div`
   flex-direction: column;
   justify-content: space-between;
   gap: 2px;
+
   overflow: auto;
   scrollbar-width: thin;
+
   &::-webkit-scrollbar {
     width: 1px;
   }
