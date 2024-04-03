@@ -22,6 +22,7 @@ export const Wrapper = styled.label`
       svg {
         path {
           fill: ${Colors.White};
+          fill-opacity: 100;
         }
       }
     }

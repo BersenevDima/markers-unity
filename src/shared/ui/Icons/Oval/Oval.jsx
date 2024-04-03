@@ -5,13 +5,14 @@ export const Oval = ({ fill = Colors.Dune, width, height }) => (
   <svg
     width={width}
     height={height}
-    viewBox="0 0 8 2"
+    viewBox="0 0 8 5"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
     <path
-      d="M7.5 1C7.5 1.55228 5.933 2 4 2C2.067 2 0.5 1.55228 0.5 1C0.5 0.447715 2.067 0 4 0C5.933 0 7.5 0.447715 7.5 1Z"
+      d="M7.49994 2.25C7.49994 3.49264 5.93294 4.5 3.99994 4.5C2.06694 4.5 0.499939 3.49264 0.499939 2.25C0.499939 1.00736 2.06694 0 3.99994 0C5.93294 0 7.49994 1.00736 7.49994 2.25Z"
       fill={fill}
+      fillOpacity="0.3"
     />
   </svg>
 );

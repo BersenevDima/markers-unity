@@ -11,5 +11,5 @@ export const Marker = ({ state, cover }) => {
 
   const fill = FillColors[state];
 
-  return <Icon fill={fill} />;
+  return <Icon width={8} height={8} fill={fill} />;
 };

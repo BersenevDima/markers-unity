@@ -17,8 +17,8 @@ export const ColorGroupCards = () => {
 
   return (
     <Wrapper>
-      {data.colorGroups.map(({ id, abbreviation, title, cover: { filePath } }) => (
-        <ColorGroupCard key={id} abbreviation={abbreviation} title={title} src={filePath} id={id} />
+      {data.colorGroups.map(({ id, abbreviation, title, cover }) => (
+        <ColorGroupCard key={id} abbreviation={abbreviation} title={title} src={cover} id={id} />
       ))}
     </Wrapper>
   );

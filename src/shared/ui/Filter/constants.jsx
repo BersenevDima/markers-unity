@@ -11,5 +11,5 @@ export const Icons = {
 
 export const MarkerIcon = ({ cover, fill }) => {
   const Icon = Icons[cover];
-  return <Icon fill={fill} width={7} height={6} />;
+  return <Icon fill={fill} width={8} height={8} />;
 };
