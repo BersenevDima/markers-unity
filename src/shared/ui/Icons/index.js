@@ -8,6 +8,7 @@ export * from './Tiles';
 export * from './Arrow';
 export * from './Loupe';
 export * from './MarkersWithNotebook';
+export * from './CheckMark';
 export * from './History';
 export * from './Cross';
 export * from './Circle';
