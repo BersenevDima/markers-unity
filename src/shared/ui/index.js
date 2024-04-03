@@ -9,3 +9,4 @@ export * from './Modal';
 export * from './Subtitle';
 export * from './Title';
 export * from './Button';
+export * from './SearchHistory';
