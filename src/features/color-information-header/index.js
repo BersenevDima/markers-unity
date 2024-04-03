@@ -1,0 +1,1 @@
+export { ColorInformationHeader } from './ColorInformationHeader';
