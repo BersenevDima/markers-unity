@@ -16,3 +16,4 @@ export * from './Drop';
 export * from './Square';
 export * from './Ellipse';
 export * from './Oval';
+export * from './DarkFolders';
