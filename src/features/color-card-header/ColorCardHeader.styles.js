@@ -3,6 +3,7 @@ import { Colors } from '@/shared';
 
 export const Wrapper = styled.div`
   display: flex;
+  justify-content: space-between;
   align-items: center;
 
   svg {
@@ -27,4 +28,10 @@ export const Abbreviation = styled.strong`
 
 export const Title = styled.span`
   color: ${Colors.Dune}80;
+`;
+
+export const InfoBlock = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 `;
