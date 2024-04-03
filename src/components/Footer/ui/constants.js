@@ -7,6 +7,7 @@ export const NAVIGATION = [
     getStyles: ({ isActive }) => ({
       fill: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
       stroke: 'none',
+      color: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
     }),
   },
   {
@@ -15,6 +16,7 @@ export const NAVIGATION = [
     getStyles: ({ isActive }) => ({
       fill: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
       stroke: 'none',
+      color: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
     }),
   },
   {
@@ -24,6 +26,7 @@ export const NAVIGATION = [
     getStyles: ({ isActive }) => ({
       fill: 'none',
       stroke: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
+      color: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
     }),
   },
   {
@@ -32,6 +35,7 @@ export const NAVIGATION = [
     getStyles: ({ isActive }) => ({
       fill: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
       stroke: 'none',
+      color: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
     }),
   },
   {
@@ -40,6 +44,7 @@ export const NAVIGATION = [
     getStyles: ({ isActive }) => ({
       fill: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
       stroke: 'none',
+      color: isActive ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass,
     }),
   },
 ];

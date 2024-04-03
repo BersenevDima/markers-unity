@@ -9,9 +9,7 @@ export const NavItem = ({ label, route, getStyles }) => {
 
   const isCurrentPage = pathname.includes(route);
 
-  const color = isCurrentPage ? shared.Colors.FuscousGrey : shared.Colors.LemonGrass;
-
-  const { fill, stroke } = getStyles({ isActive: isCurrentPage });
+  const { fill, stroke, color } = getStyles({ isActive: isCurrentPage });
 
   const Icon = Icons[route];
 
