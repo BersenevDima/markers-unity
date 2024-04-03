@@ -4,5 +4,6 @@ export const Colors = {
   FuscousGrey: '#53524B',
   White: '#FFFFFF',
   Dune: '#333333',
+  Romance: '#E3E3E8',
   Green: '#40B753',
 };
