@@ -1,0 +1,1 @@
+export { ColorInformation } from './ColorInformation';
