@@ -1,7 +1,7 @@
 import React from 'react';
 import { Colors } from '@/shared/styles';
 
-export const Ellipse = ({ fill = Colors.Dune, height, width }) => (
+export const Ellipse = ({ fill = Colors.Dune, width, height }) => (
   <svg
     width={width}
     height={height}
