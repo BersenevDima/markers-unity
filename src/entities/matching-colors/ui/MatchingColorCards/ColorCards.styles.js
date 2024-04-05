@@ -5,7 +5,7 @@ export const Wrapper = styled.div`
   flex-direction: column;
   gap: 8px;
 
-  padding: 16px 0 16px 17px;
+  padding: 16px 0 16px 16px;
   max-width: 344px;
   height: 100%;
 `;
