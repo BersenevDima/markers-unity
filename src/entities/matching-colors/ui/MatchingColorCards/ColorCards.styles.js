@@ -7,5 +7,5 @@ export const Wrapper = styled.div`
 
   padding: 16px 0 16px 17px;
   max-width: 344px;
-  height: 80%;
+  height: 100%;
 `;
