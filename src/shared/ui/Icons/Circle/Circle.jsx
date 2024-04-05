@@ -1,7 +1,7 @@
 import { Colors } from '@/shared/styles';
 import React from 'react';
 
-export const Circle = ({ fill = Colors.Dune, height, width }) => (
+export const Circle = ({ fill = Colors.Dune, width, height }) => (
   <svg
     width={width}
     height={height}
