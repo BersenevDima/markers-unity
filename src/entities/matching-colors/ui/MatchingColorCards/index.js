@@ -1,0 +1,1 @@
+export { MatchingColorCards } from './MatchingColorCards';
