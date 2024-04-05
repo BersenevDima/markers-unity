@@ -1,6 +1,10 @@
 import React from 'react';
-import { AddToCollection, AddToFavorites, BuyMarker } from '@/features/index';
 import { Colors } from '@/shared';
+
+import { AddToCollection } from '@/features/add-to-collection';
+import { AddToFavorites } from '@/features/add-to-favorites';
+import { BuyMarker } from '@/features/buy-marker';
+
 import * as styles from './Marker.styles';
 import { Icons } from './constants';
 

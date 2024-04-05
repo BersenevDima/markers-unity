@@ -5,6 +5,7 @@ export const Wrapper = styled.div`
   grid-template-columns: auto auto;
   justify-content: space-between;
   gap: 8px;
+  padding: 16px 0;
   max-width: 393px;
   max-height: 64px;
 `;
