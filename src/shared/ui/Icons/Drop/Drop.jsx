@@ -1,5 +1,5 @@
-import React from 'react';
 import { Colors } from '@/shared/styles';
+import React from 'react';
 
 export const Drop = ({ fill = Colors.Dune, width, height }) => (
   <svg

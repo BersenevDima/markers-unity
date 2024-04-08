@@ -1,5 +1,5 @@
-import { Colors } from '@/shared/styles';
 import React from 'react';
+import { Colors } from '@/shared/styles';
 
 export const Square = ({ fill = Colors.Dune, width, height }) => (
   <svg
