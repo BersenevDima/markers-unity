@@ -41,5 +41,5 @@ export const ComponentThemes = {
   Transparent: 'transparent',
 };
 
-export const API_PREFIX = 'api/v1/mobile/';
+export const API_PREFIX = '/api/v1/mobile/';
 export const API_SERVER = process.env.API_URL;

@@ -11,3 +11,4 @@ export * from './Title';
 export * from './Button';
 export * from './SearchHistory';
 export * from './CheckMark';
+export * from './Filter';
