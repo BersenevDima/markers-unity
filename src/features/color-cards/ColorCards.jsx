@@ -7,11 +7,11 @@ import { Wrapper } from './ColorCards.styled';
 export const ColorCards = () => {
   const { data: { data } = {}, isLoading, isError } = useColorCardContext();
 
-  if (isLoading) {
+  if (!data && isLoading) {
     return <div>Loading</div>;
   }
 
-  if (isError) {
+  if (!data && isError) {
     return <ServerErrorModal />;
   }
 
