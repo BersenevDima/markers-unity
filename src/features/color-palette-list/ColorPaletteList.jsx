@@ -1,16 +1,34 @@
 import React from 'react';
 import { PaletteCard } from '@/widgets/palette-card';
+import { useMatchingColorsContext } from '@/shared';
+import { ServerErrorModal } from '@/widgets';
 import * as styles from './ColorPaletteList.styles';
 
-export const ColorPaletteList = ({ palettes }) => (
-  <styles.Wrapper>
-    <styles.TitleWrapper>
-      <styles.Title>Палитры с этим цветом</styles.Title>
-    </styles.TitleWrapper>
-    <styles.PaletteWrapper>
-      {palettes.map(({ id, src, covers, title, number }) => (
-        <PaletteCard key={id} src={src} covers={covers} title={title} number={number} />
-      ))}
-    </styles.PaletteWrapper>
-  </styles.Wrapper>
-);
+export const ColorPaletteList = () => {
+  const { data: { data } = {}, isLoading, isError } = useMatchingColorsContext();
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+  if (isError) {
+    <ServerErrorModal />;
+  }
+
+  return (
+    <styles.Wrapper>
+      <styles.TitleWrapper>
+        <styles.Title>Палитры с этим цветом</styles.Title>
+      </styles.TitleWrapper>
+      <styles.PaletteWrapper>
+        {data.palettes.map(({ id, cover, colorCovers, title, colorCount }) => (
+          <PaletteCard
+            key={id}
+            src={cover}
+            covers={colorCovers}
+            title={title}
+            number={colorCount}
+          />
+        ))}
+      </styles.PaletteWrapper>
+    </styles.Wrapper>
+  );
+};

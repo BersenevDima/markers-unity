@@ -6,3 +6,4 @@ export * from './add-to-collection';
 export * from './color-card-header';
 export * from './color-cards';
 export * from './markers-series';
+export * from './color-information-header';

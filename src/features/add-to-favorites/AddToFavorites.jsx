@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
+// eslint-disable-next-line import/no-cycle
 import { Colors, Hearth } from '@/shared';
 import { Checkbox, Wrapper } from './AddToFavorites.styles';
 
-export const AddToFavorites = () => {
+export const AddToFavorites = ({ inWishList }) => {
   const [checked, setChecked] = useState(false);
 
   const handleChange = () => {
@@ -13,7 +14,7 @@ export const AddToFavorites = () => {
 
   return (
     <Wrapper>
-      <Checkbox type="checkbox" onChange={handleChange} />
+      <Checkbox type="checkbox" checked={inWishList} onChange={handleChange} />
       <Hearth fill={fill} stroke={stroke} width={16} height={16} />
     </Wrapper>
   );

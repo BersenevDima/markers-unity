@@ -1,4 +1,5 @@
 import React from 'react';
+// eslint-disable-next-line import/no-cycle
 import { Colors } from '@/shared';
 
 import { AddToCollection } from '@/features/add-to-collection';
@@ -10,17 +11,17 @@ import { Icons } from './constants';
 
 const MarkerIcon = ({ cover }) => {
   const Icon = Icons[cover];
-  return <Icon fill={Colors.Dune} width={16} height={16} />;
+  return <Icon fill={Colors.Dune} width={12} height={12} />;
 };
 
-export const MarkerToolbar = ({ title, cover }) => (
+export const MarkerToolbar = ({ title, cover, inWishList }) => (
   <styles.Wrapper>
     <styles.TitleBlock>
       <MarkerIcon cover={cover} />
       <styles.Title>{title}</styles.Title>
     </styles.TitleBlock>
     <styles.ButtonsBlock>
-      <AddToFavorites />
+      <AddToFavorites checked={inWishList} />
       <AddToCollection />
       <BuyMarker />
     </styles.ButtonsBlock>

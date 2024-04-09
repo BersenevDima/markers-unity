@@ -17,8 +17,15 @@ export const ColorCards = () => {
 
   return (
     <Wrapper>
-      {data.colors.map(({ markers, cover, number, title }) => (
-        <ColorCard cover={cover} key={number} markers={markers} number={number} title={title} />
+      {data.colors.map(({ markers, cover, number, title, id }) => (
+        <ColorCard
+          cover={cover}
+          key={number}
+          markers={markers}
+          number={number}
+          title={title}
+          colorid={id}
+        />
       ))}
     </Wrapper>
   );

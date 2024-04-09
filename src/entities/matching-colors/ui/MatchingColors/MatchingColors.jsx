@@ -1,17 +1,35 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
+// eslint-disable-next-line import/no-cycle
 import { ServerErrorModal } from '@/widgets';
-import { API_PREFIX, getFileLink, useMatchingColorsContext } from '@/shared';
+import { getFileLink, API_PREFIX } from '@/shared';
+import axios from 'axios';
 import { useParams } from 'react-router';
 import { MatchingColorCards } from '../MatchingColorCards';
 import * as styles from './MatchingColors.styles';
 
 export const MatchingColors = () => {
-  const { data: { data } = {}, isLoading, isError } = useMatchingColorsContext();
-  if (isLoading) {
-    return <div>Loading...</div>;
+  const [data, setData] = useState(null);
+  const { colorid } = useParams();
+  const [isError, setIsError] = useState(false);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(`${API_PREFIX}Colors/${colorid}`);
+        setData(response.data);
+      } catch (error) {
+        setIsError(true);
+      }
+    };
+
+    fetchData();
+  }, [colorid]);
+
+  if (!data || data === undefined) {
+    return <div>Loading</div>;
   }
+
   if (isError) {
-    <ServerErrorModal />;
+    return <ServerErrorModal />;
   }
 
   return (
