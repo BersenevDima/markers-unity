@@ -7,6 +7,9 @@ export const Paths = {
     subroutes: {
       id: {
         path: ':id',
+        info: {
+          path: 'info/:colorId',
+        },
       },
     },
   },
@@ -21,6 +24,9 @@ export const Paths = {
   },
   Profile: {
     path: '/profile',
+  },
+  ColorInformation: {
+    path: '/color-info/:colorid',
   },
 };
 

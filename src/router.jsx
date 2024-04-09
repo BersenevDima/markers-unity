@@ -26,6 +26,10 @@ export const router = createBrowserRouter([
         ],
       },
       {
+        path: '/catalog/:id/info/:colorId',
+        element: <pages.ColorInformation />,
+      },
+      {
         path: Paths.Palette.path,
         element: <pages.Palette />,
       },

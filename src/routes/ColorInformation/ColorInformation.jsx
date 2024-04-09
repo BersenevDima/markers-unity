@@ -1,11 +1,13 @@
 import React from 'react';
 import { ColorInformationHeader } from '@/features/color-information-header';
 import { ColorPreview } from '@/widgets/color-preview';
-import { Container } from '@/shared';
+import { Container, MatchingColorsProvider } from '@/shared';
+import { MatchingColors } from '@/entities';
 
 export const ColorInformation = () => (
   <Container>
-    <ColorInformationHeader />
-    <ColorPreview />
+    <MatchingColorsProvider>
+      <MatchingColors />
+    </MatchingColorsProvider>
   </Container>
 );
