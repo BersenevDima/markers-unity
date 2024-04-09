@@ -7,7 +7,7 @@ import { api } from './api';
 
 export const MarkersSeries = () => {
   const { setSeriesId } = useColorCardContext();
-  const [selectedSeriesId, setSelectedSeriesId] = useState(null);
+  const [selectedSeriesId, setSelectedSeriesId] = useState('all');
   const {
     data: { data } = {},
     isLoading,
@@ -28,12 +28,19 @@ export const MarkersSeries = () => {
 
   const handleSeriesChange = (id) => {
     setSelectedSeriesId(id);
-    setSeriesId(id);
+    setSeriesId(id === 'all' ? null : id);
   };
+
+  const mappedData = [
+    {
+      id: 'all',
+      title: 'All',
+    },
+  ].concat(data);
 
   return (
     <Wrapper>
-      {data.map(({ id, title, cover }) => (
+      {mappedData.map(({ id, title, cover }) => (
         <Filter
           key={id}
           id={id}

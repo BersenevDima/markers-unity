@@ -13,7 +13,7 @@ import * as styles from './ColorCardHeader.styles';
 export const ColorCardHeader = () => {
   const { data: { data } = {}, isLoading, isError } = useColorCardContext();
 
-  if (isLoading || isError) return undefined;
+  if (!data && (isLoading || isError)) return undefined;
 
   return (
     <styles.Wrapper>

@@ -11,7 +11,7 @@ export const Filter = ({ id, name, text, cover = null, checked, onChange, defaul
       value={text}
       defaultChecked={defaultChecked}
       checked={checked}
-      onChange={() => onChange(id)}
+      onClick={() => onChange(id)}
     />
     <styles.Wrapper htmlFor={id}>
       <styles.Label htmlFor={id}>
