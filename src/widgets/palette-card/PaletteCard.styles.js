@@ -6,7 +6,8 @@ export const Wrapper = styled.div`
   flex-direction: column;
   gap: 8px;
 
-  max-width: 202px;
+  min-width: 202px;
+  min-height: 197px;
 `;
 export const СoverWrapper = styled.div`
   display: flex;
@@ -31,15 +32,16 @@ export const ColorCovers = styled.div`
 `;
 
 export const ColorCoverImage = styled.img`
-  width: 100%;
+  width: auto;
   height: 100%;
 `;
 
 export const CoverBlock = styled.div`
   display: flex;
 `;
+
 export const Cover = styled.img`
-  width: 100%;
+  width: auto;
   height: auto;
 `;
 
