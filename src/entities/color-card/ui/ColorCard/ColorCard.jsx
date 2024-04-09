@@ -1,10 +1,11 @@
 import React from 'react';
+import { getFileLink } from '@/shared';
 import * as styles from './ColorCard.styles';
 import { Markers } from '../Markers/Markers';
 
 export const ColorCard = ({ markers, cover, number, title }) => (
   <styles.Wrapper>
-    <styles.Cover src={cover} alt={title} />
+    <styles.Cover src={getFileLink(cover)} alt={title} />
     <styles.InfoBlock>
       <Markers markers={markers} />
       <styles.TextBlock>
