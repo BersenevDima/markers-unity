@@ -1,18 +1,34 @@
 import React from 'react';
-import { Arrow, Button, ComponentThemes, ThemeSwitcher } from '@/shared';
+import {
+  Arrow,
+  Button,
+  ComponentThemes,
+  Paths,
+  ThemeSwitcher,
+  useColorCardContext,
+} from '@/shared';
+import { Link } from 'react-router-dom';
 import * as styles from './ColorCardHeader.styles';
 
-export const ColorCardHeader = ({ abbreviation, title }) => (
-  <styles.Wrapper>
-    <styles.InfoBlock>
-      <Button theme={ComponentThemes.Transparent}>
-        <Arrow />
-      </Button>
-      <styles.TextBlock>
-        <styles.Abbreviation>{abbreviation}</styles.Abbreviation>
-        <styles.Title>{title}</styles.Title>
-      </styles.TextBlock>
-    </styles.InfoBlock>
-    <ThemeSwitcher />
-  </styles.Wrapper>
-);
+export const ColorCardHeader = () => {
+  const { data: { data } = {}, isLoading, isError } = useColorCardContext();
+
+  if (isLoading || isError) return undefined;
+
+  return (
+    <styles.Wrapper>
+      <styles.InfoBlock>
+        <Button theme={ComponentThemes.Transparent}>
+          <Link to={Paths.Catalog.path}>
+            <Arrow />
+          </Link>
+        </Button>
+        <styles.TextBlock>
+          <styles.Abbreviation>{data.abbreviation}</styles.Abbreviation>
+          <styles.Title>{data.title}</styles.Title>
+        </styles.TextBlock>
+      </styles.InfoBlock>
+      <ThemeSwitcher />
+    </styles.Wrapper>
+  );
+};
