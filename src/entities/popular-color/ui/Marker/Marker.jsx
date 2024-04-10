@@ -1,10 +1,5 @@
 import React from 'react';
-import { Colors } from '@/shared';
-import { Icons } from './constants';
-
-const FillColors = {
-  Accepted: Colors.Dune,
-};
+import { FillColors, Icons } from './constants';
 
 export const Marker = ({ state, cover }) => {
   const Icon = Icons[cover];
