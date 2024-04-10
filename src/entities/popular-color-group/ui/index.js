@@ -1,0 +1,1 @@
+export { PopularColorGroup } from './PopularColorGroup';
