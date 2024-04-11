@@ -10,7 +10,5 @@ export const ColorGroupProvider = ({ children }) => {
     retry: false,
   });
 
-  console.log(query);
-
   return <ColorGroupContext.Provider value={query}>{children}</ColorGroupContext.Provider>;
 };

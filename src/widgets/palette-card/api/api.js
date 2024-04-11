@@ -6,5 +6,5 @@ const apiClient = axios.create({
 });
 
 export const api = {
-  getColor: (paletteId) => apiClient.get(`Colors/${paletteId}`),
+  getPalette: (colorId) => apiClient.get(`Colors/${colorId}`),
 };

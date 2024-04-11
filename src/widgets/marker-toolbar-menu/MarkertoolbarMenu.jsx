@@ -15,8 +15,8 @@ export const MarkerToolbarMenu = () => {
   }
   return (
     <styles.Wrapper>
-      {data.markers.map(({ id, cover, title }) => (
-        <MarkerToolbar id={id} cover={cover} title={title} />
+      {data.markers.map(({ id, cover, title, inWishList }) => (
+        <MarkerToolbar inWishList={inWishList} id={id} cover={cover} title={title} />
       ))}
     </styles.Wrapper>
   );

@@ -1,40 +1,36 @@
 import React from 'react';
 // eslint-disable-next-line import/no-cycle
-import { CheckMark, useMatchingColorsContext } from '@/shared';
+import { CheckMark, getFileLink, getSuffixByLocale } from '@/shared';
 import * as styles from './PaletteCard.styles';
-import { ServerErrorModal } from '../server-error-modal';
 
-const ColorCoversList = () => {
-  const { data: { data } = {}, isLoading, isError } = useMatchingColorsContext();
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
-  if (isError) {
-    <ServerErrorModal />;
-  }
+const ColorCoversList = ({ colorCovers }) => (
+  <styles.ColorCovers>
+    {colorCovers.map((cover) => (
+      <styles.ColorCoverImage key={cover} src={getFileLink(cover)} />
+    ))}
+  </styles.ColorCovers>
+);
+
+export const PaletteCard = ({ cover, colorCovers, title, colorCount }) => {
+  const suffix = getSuffixByLocale({
+    number: colorCount,
+  });
+
   return (
-    <styles.ColorCoversrs>
-      {data.palettes.colorCovers.map(({ id, cover }) => (
-        <styles.ColorCoverImage key={id} src={cover} />
-      ))}
-    </styles.ColorCoversrs>
+    <styles.Wrapper>
+      <styles.СoverWrapper>
+        <styles.CoverBlock>
+          <styles.Cover src={cover} />
+        </styles.CoverBlock>
+        <ColorCoversList colorCovers={colorCovers} />
+      </styles.СoverWrapper>
+      <styles.PaletteSubscribe>
+        <styles.TextBlock>
+          <styles.Title>{title}</styles.Title>
+          <styles.Number>{`${colorCount} цвет${suffix}`}</styles.Number>
+        </styles.TextBlock>
+        <CheckMark />
+      </styles.PaletteSubscribe>
+    </styles.Wrapper>
   );
 };
-
-export const PaletteCard = ({ cover, colorCovers, title, colorCount }) => (
-  <styles.Wrapper>
-    <styles.СoverWrapper>
-      <styles.CoverBlock>
-        <styles.Cover src={cover} />
-      </styles.CoverBlock>
-      <ColorCoversList covers={colorCovers} />
-    </styles.СoverWrapper>
-    <styles.PaletteSubscribe>
-      <styles.TextBlock>
-        <styles.Title>{title}</styles.Title>
-        <styles.Number>{colorCount}</styles.Number>
-      </styles.TextBlock>
-      <CheckMark />
-    </styles.PaletteSubscribe>
-  </styles.Wrapper>
-);

@@ -1,7 +1,6 @@
 import React from 'react';
 // eslint-disable-next-line import/no-cycle
-import { getFileLink } from '@/shared';
-import { Link } from 'react-router-dom';
+import { getFileLink, Link } from '@/shared';
 import * as styles from './ColorCard.styles';
 import { Markers } from '../Markers/Markers';
 

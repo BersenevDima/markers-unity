@@ -1,6 +1,6 @@
 import React from 'react';
 import { PaletteCard } from '@/widgets/palette-card';
-import { useMatchingColorsContext } from '@/shared';
+import { getFileLink, useMatchingColorsContext } from '@/shared';
 import { ServerErrorModal } from '@/widgets';
 import * as styles from './ColorPaletteList.styles';
 
@@ -22,10 +22,10 @@ export const ColorPaletteList = () => {
         {data.palettes.map(({ id, cover, colorCovers, title, colorCount }) => (
           <PaletteCard
             key={id}
-            src={cover}
-            covers={colorCovers}
+            cover={getFileLink(cover)}
+            colorCovers={colorCovers}
             title={title}
-            number={colorCount}
+            colorCount={colorCount}
           />
         ))}
       </styles.PaletteWrapper>
