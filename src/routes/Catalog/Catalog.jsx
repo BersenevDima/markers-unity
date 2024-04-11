@@ -1,6 +1,7 @@
 import React from 'react';
-import { Container, SearchInput, Flex, ColorGroupProvider } from '@/shared';
-import { Header as CatalogHeader, ColorGroupCards } from '@/features';
+import { ColorGroupProvider, Container, Flex, SearchInput } from '@/shared';
+import { ColorGroupCards } from '@/features';
+import { Header as CatalogHeader } from '@/features/header/catalog-header';
 
 export const Catalog = () => (
   <Container>

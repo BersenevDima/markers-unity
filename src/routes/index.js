@@ -5,3 +5,4 @@ export * from './Palette';
 export * from './Profile';
 export * from './Favorite';
 export * from './ColorGroups';
+export * from './ColorInformation';

@@ -14,7 +14,7 @@ export const TitleBlock = styled.div`
   display: flex;
   align-items: center;
   max-width: 89px;
-  gap: 2px;
+  gap: 4px;
 `;
 export const Title = styled.p`
   font-family: 'Inter';
