@@ -7,6 +7,11 @@ export const Paths = {
     subroutes: {
       id: {
         path: ':id',
+        subroutes: {
+          id: {
+            path: ':id/:colorid',
+          },
+        },
       },
     },
   },
@@ -43,3 +48,11 @@ export const ComponentThemes = {
 
 export const API_PREFIX = '/api/v1/mobile/';
 export const API_SERVER = process.env.API_URL;
+
+export const PluralSuffixes = {
+  one: '',
+  two: 'а',
+  few: 'а',
+  other: 'ов',
+  many: 'ов',
+};

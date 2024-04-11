@@ -23,6 +23,10 @@ export const router = createBrowserRouter([
             path: Paths.Catalog.subroutes.id.path,
             element: <pages.ColorGroups />,
           },
+          {
+            path: Paths.Catalog.subroutes.id.subroutes.id.path,
+            element: <pages.ColorInformation />,
+          },
         ],
       },
       {

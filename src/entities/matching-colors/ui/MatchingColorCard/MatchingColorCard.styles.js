@@ -1,4 +1,4 @@
-import { Colors } from '@/shared';
+import { Colors } from '@/shared/styles';
 
 import styled from 'styled-components';
 
