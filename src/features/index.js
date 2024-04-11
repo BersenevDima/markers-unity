@@ -6,5 +6,6 @@ export * from './add-to-collection';
 export * from './color-card-header';
 export * from './color-cards';
 export * from './markers-series';
+export * from './search-colors';
 export * from './search-color-groups';
 export * from './color-information-header';
